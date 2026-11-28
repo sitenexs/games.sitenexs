@@ -97,7 +97,6 @@
       color: var(--red-dark);
     }
 
-    /* Form & Lobby */
     .view {
       display: none;
     }
@@ -170,11 +169,6 @@
       color: #ffffff;
     }
 
-    .btn-danger {
-      background: var(--red);
-      color: #ffffff;
-    }
-
     .btn-outline {
       background: #f1f5f9;
       color: var(--text-main);
@@ -188,7 +182,6 @@
       font-weight: 700;
       color: var(--text-muted);
       margin: 14px 0;
-      position: relative;
     }
 
     .join-row {
@@ -203,7 +196,6 @@
       font-weight: 800;
     }
 
-    /* Waiting Room */
     .room-code-box {
       background: #f8fafc;
       border: 1.5px dashed #94a3b8;
@@ -256,7 +248,6 @@
       vertical-align: middle;
     }
 
-    /* Game Board 15x15 */
     .game-top-bar {
       display: flex;
       justify-content: space-between;
@@ -341,7 +332,6 @@
       text-shadow: 0 1px 2px rgba(0,0,0,0.6);
     }
 
-    /* Tokens / Pion */
     .token-container {
       position: absolute;
       inset: 0;
@@ -389,7 +379,6 @@
       to { transform: scale(1.22); }
     }
 
-    /* Controls & Dice */
     .controls-panel {
       margin-top: 12px;
       display: flex;
@@ -520,42 +509,44 @@
   </div>
 </div>
 
-<!-- Firebase SDK Modular -->
+<!-- Firebase SDK v13.4.0 Modular (Realtime Database) -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
   import {
-    getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    getDatabase, ref, set, get, update, onValue, off
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-  // =========================================================================
-  // PENTING: GANTI KONFIGURASI DI BAWAH INI DENGAN PROJECT FIREBASE KAMU SENDIRI
-  // =========================================================================
   const firebaseConfig = {
-    apiKey: "ISI_API_KEY_FIREBASE_KAMU",
-    authDomain: "PROJECT_ID.firebaseapp.com",
-    projectId: "PROJECT_ID",
-    storageBucket: "PROJECT_ID.appspot.com",
-    messagingSenderId: "SENDER_ID",
-    appId: "APP_ID"
+    apiKey: "AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4",
+    authDomain: "sitenexs-62919.firebaseapp.com",
+    databaseURL: "https://sitenexs-62919-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "sitenexs-62919",
+    storageBucket: "sitenexs-62919.firebasestorage.app",
+    messagingSenderId: "1060348110644",
+    appId: "1:1060348110644:web:e45af14d5f26a9cf8e6761",
+    measurementId: "G-C7YL0Q7YRQ"
   };
 
-  let db = null;
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const rtdb = getDatabase(app);
+
   const connStatus = document.getElementById('connStatus');
 
-  try {
-    if (firebaseConfig.apiKey === "ISI_API_KEY_FIREBASE_KAMU") {
-      connStatus.textContent = "Config Belum Diisi";
-      connStatus.className = "status-badge error";
-    } else {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      connStatus.textContent = "Firebase Siap";
+  // Pantau status koneksi Firebase Realtime Database secara langsung
+  const connectedRef = ref(rtdb, ".info/connected");
+  onValue(connectedRef, (snap) => {
+    if (snap.val() === true) {
+      if (!currentRoomCode) {
+        connStatus.textContent = "Server Online";
+      }
       connStatus.className = "status-badge online";
+    } else {
+      connStatus.textContent = "Offline / Reconnecting...";
+      connStatus.className = "status-badge error";
     }
-  } catch (e) {
-    connStatus.textContent = "Gagal Init Firebase";
-    connStatus.className = "status-badge error";
-  }
+  });
 
   // =========================================================================
   // KOORDINAT PAPAN LUDO 15x15 (BARIS 0-14, KOLOM 0-14)
@@ -563,7 +554,6 @@
   const COLORS = ['red', 'green', 'yellow', 'blue'];
   const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
 
-  // 52 Langkah Lintasan Utama (Searah Jarum Jam mulai dari start Merah [6,1])
   const MAIN_TRACK = [
     [6,1],[6,2],[6,3],[6,4],[6,5],
     [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
@@ -579,7 +569,6 @@
     [7,0],[6,0]
   ];
 
-  // Jalur Akhir (Home Stretch) masing-masing warna (index 51 - 56, 56 = Finis)
   const HOME_STREAK = {
     red:    [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
     green:  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
@@ -587,13 +576,9 @@
     blue:   [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
   };
 
-  // Offset start pada MAIN_TRACK untuk tiap warna
   const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
-
-  // Petak Aman (Index pada MAIN_TRACK)
   const SAFE_INDICES = [0, 8, 13, 21, 26, 34, 39, 47];
 
-  // Koordinat 4 slot di dalam markas (Home Base)
   const BASE_COORDS = {
     red:    [[2,2],[2,3],[3,2],[3,3]],
     green:  [[2,11],[2,12],[3,11],[3,12]],
@@ -612,7 +597,7 @@
 
   let currentRoomCode = localStorage.getItem('ludo_room_code') || null;
   let roomData = null;
-  let unsubscribeRoom = null;
+  let activeRoomRef = null;
   let isRollingLocal = false;
 
   // =========================================================================
@@ -647,7 +632,7 @@
   function showError(msg) {
     lobbyError.textContent = msg;
     lobbyError.style.display = 'block';
-    setTimeout(() => { lobbyError.style.display = 'none'; }, 5000);
+    setTimeout(() => { lobbyError.style.display = 'none'; }, 6000);
   }
 
   function switchView(viewName) {
@@ -673,7 +658,6 @@
     ludoBoard.innerHTML = '';
     for (let r = 0; r < 15; r++) {
       for (let c = 0; c < 15; c++) {
-        // Bagian tengah 3x3 digabung jadi segitiga finis
         if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
           if (r === 6 && c === 6) {
             const center = document.createElement('div');
@@ -689,7 +673,6 @@
         cell.dataset.r = r;
         cell.dataset.c = c;
 
-        // Area Markas 6x6
         if (r < 6 && c < 6) {
           cell.classList.add('base-red');
           if (r >= 1 && r <= 4 && c >= 1 && c <= 4) cell.classList.add('base-inner');
@@ -704,7 +687,6 @@
           if (r >= 10 && r <= 13 && c >= 1 && c <= 4) cell.classList.add('base-inner');
         }
 
-        // Jalur Home Stretch & Start Cell
         if (r === 7 && c >= 1 && c <= 5) cell.classList.add('bg-red');
         if (r === 6 && c === 1) cell.classList.add('bg-red');
 
@@ -717,7 +699,6 @@
         if (c === 7 && r >= 9 && r <= 13) cell.classList.add('bg-blue');
         if (r === 13 && c === 6) cell.classList.add('bg-blue');
 
-        // Tandai petak aman
         SAFE_INDICES.forEach(idx => {
           const [sr, sc] = MAIN_TRACK[idx];
           if (sr === r && sc === c) cell.classList.add('safe');
@@ -738,11 +719,8 @@
   // =========================================================================
   // LOGIKA PERGERAKAN & ATURAN LUDO
   // =========================================================================
-  // step: -1 = di markas, 0..50 = lintasan utama, 51..55 = home stretch, 56 = finis
   function getCoordForToken(color, tokenIdx, step) {
-    if (step === -1) {
-      return BASE_COORDS[color][tokenIdx];
-    }
+    if (step === -1) return BASE_COORDS[color][tokenIdx];
     if (step >= 0 && step <= 50) {
       const trackIdx = (START_OFFSET[color] + step) % 52;
       return MAIN_TRACK[trackIdx];
@@ -759,16 +737,15 @@
   }
 
   function canTokenMove(step, diceValue) {
-    if (step === 56) return false; // Sudah finis
-    if (step === -1) return diceValue === 6; // Butuh angka 6 keluar markas
+    if (step === 56) return false;
+    if (step === -1) return diceValue === 6;
     return (step + diceValue) <= 56;
   }
 
   // =========================================================================
-  // FIREBASE REAL-TIME SYNC (BUAT / GABUNG / LISTENER)
+  // REALTIME DATABASE SYNC (BUAT / GABUNG / LISTENER)
   // =========================================================================
   createRoomBtn.addEventListener('click', async () => {
-    if (!db) return showError("Konfigurasi Firebase belum diisi di dalam kode HTML.");
     const name = playerNameInput.value.trim();
     if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
 
@@ -784,7 +761,7 @@
         code,
         hostId: myPlayerId,
         maxPlayers,
-        status: 'waiting', // waiting | playing | finished
+        status: 'waiting',
         players: [
           { id: myPlayerId, name, color: 'red' }
         ],
@@ -796,18 +773,18 @@
         },
         turnIndex: 0,
         diceValue: null,
-        turnPhase: 'roll', // roll | move
+        turnPhase: 'roll',
         consecutiveSixes: 0,
         winner: null,
         lastMessage: `${name} membuat room.`,
         updatedAt: Date.now()
       };
 
-      await setDoc(doc(db, 'ludo_rooms', code), initialRoom);
+      await set(ref(rtdb, `ludo_rooms/${code}`), initialRoom);
       subscribeToRoom(code);
     } catch (err) {
       console.error(err);
-      showError("Gagal terhubung ke Firestore. Pastikan Firestore Rules sudah diset ke allow read, write: if true;");
+      showError("Gagal menulis ke Realtime Database. Pastikan Rules di Firebase Console sudah diatur ke .read: true dan .write: true.");
     } finally {
       createRoomBtn.disabled = false;
       createRoomBtn.textContent = "➕ Buat Room Online Baru";
@@ -815,7 +792,6 @@
   });
 
   joinRoomBtn.addEventListener('click', async () => {
-    if (!db) return showError("Konfigurasi Firebase belum diisi di dalam kode HTML.");
     const name = playerNameInput.value.trim();
     const code = roomCodeInput.value.trim().toUpperCase();
 
@@ -827,36 +803,37 @@
     joinRoomBtn.textContent = "Masuk...";
 
     try {
-      const roomRef = doc(db, 'ludo_rooms', code);
-      const snap = await getDoc(roomRef);
+      const roomRef = ref(rtdb, `ludo_rooms/${code}`);
+      const snap = await get(roomRef);
 
       if (!snap.exists()) {
         showError("Room tidak ditemukan. Periksa kembali kode room.");
         return;
       }
 
-      const data = snap.data();
-      const existingPlayer = data.players.find(p => p.id === myPlayerId);
+      const data = snap.val();
+      const playersList = data.players ? Object.values(data.players) : [];
+      const existingPlayer = playersList.find(p => p.id === myPlayerId);
 
       if (!existingPlayer) {
         if (data.status !== 'waiting') {
           showError("Permainan di room ini sudah dimulai.");
           return;
         }
-        if (data.players.length >= data.maxPlayers) {
+        if (playersList.length >= data.maxPlayers) {
           showError("Room sudah penuh.");
           return;
         }
 
-        const usedColors = data.players.map(p => p.color);
+        const usedColors = playersList.map(p => p.color);
         const availableColor = COLORS.find(c => !usedColors.includes(c));
 
         const updatedPlayers = [
-          ...data.players,
+          ...playersList,
           { id: myPlayerId, name, color: availableColor }
         ];
 
-        await updateDoc(roomRef, {
+        await update(roomRef, {
           players: updatedPlayers,
           lastMessage: `${name} bergabung ke room.`,
           updatedAt: Date.now()
@@ -866,7 +843,7 @@
       subscribeToRoom(code);
     } catch (err) {
       console.error(err);
-      showError("Gagal bergabung ke room. Cek koneksi internet & Firestore Rules.");
+      showError("Gagal bergabung ke room. Cek koneksi internet & Rules Realtime Database.");
     } finally {
       joinRoomBtn.disabled = false;
       joinRoomBtn.textContent = "Gabung";
@@ -874,19 +851,22 @@
   });
 
   function subscribeToRoom(code) {
-    if (unsubscribeRoom) unsubscribeRoom();
+    if (activeRoomRef) off(activeRoomRef);
     currentRoomCode = code;
     localStorage.setItem('ludo_room_code', code);
 
-    const roomRef = doc(db, 'ludo_rooms', code);
-    unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+    activeRoomRef = ref(rtdb, `ludo_rooms/${code}`);
+    onValue(activeRoomRef, (snap) => {
       if (!snap.exists()) {
         leaveRoomLocally();
         showError("Room telah ditutup.");
         return;
       }
 
-      roomData = snap.data();
+      const rawData = snap.val();
+      rawData.players = rawData.players ? Object.values(rawData.players) : [];
+      roomData = rawData;
+
       connStatus.textContent = `Online • ${code}`;
       connStatus.className = "status-badge online";
 
@@ -896,19 +876,19 @@
         renderGameBoard();
       }
     }, (err) => {
-      console.error("Snapshot error:", err);
-      connStatus.textContent = "Koneksi Terputus";
+      console.error("RTDB error:", err);
+      connStatus.textContent = "Akses Ditolak (Cek Rules)";
       connStatus.className = "status-badge error";
     });
   }
 
   function leaveRoomLocally() {
-    if (unsubscribeRoom) unsubscribeRoom();
-    unsubscribeRoom = null;
+    if (activeRoomRef) off(activeRoomRef);
+    activeRoomRef = null;
     currentRoomCode = null;
     roomData = null;
     localStorage.removeItem('ludo_room_code');
-    connStatus.textContent = db ? "Firebase Siap" : "Config Belum Diisi";
+    connStatus.textContent = "Server Online";
     switchView('lobby');
   }
 
@@ -967,8 +947,7 @@
 
   startGameBtn.addEventListener('click', async () => {
     if (!roomData || roomData.hostId !== myPlayerId) return;
-    const roomRef = doc(db, 'ludo_rooms', roomData.code);
-    await updateDoc(roomRef, {
+    await update(ref(rtdb, `ludo_rooms/${roomData.code}`), {
       status: 'playing',
       turnIndex: 0,
       turnPhase: 'roll',
@@ -1006,7 +985,6 @@
 
     gameInfoText.textContent = roomData.lastMessage || '';
 
-    // Tampilan Dadu
     const diceIcons = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
     if (!isRollingLocal) {
       diceBtn.classList.remove('rolling');
@@ -1019,12 +997,10 @@
       diceBtn.classList.add('disabled');
     }
 
-    // Bersihkan semua pion di papan
     Object.values(cellElements).forEach(container => {
       container.innerHTML = '';
     });
 
-    // Kelompokkan pion berdasarkan koordinat sel agar rapi jika bertumpuk
     const cellOccupancy = {};
 
     roomData.players.forEach(player => {
@@ -1032,7 +1008,7 @@
       const steps = roomData.tokens[color] || [-1, -1, -1, -1];
 
       steps.forEach((step, tokenIdx) => {
-        if (step === 56) return; // Sudah masuk segitiga tengah
+        if (step === 56) return;
         const [r, c] = getCoordForToken(color, tokenIdx, step);
         const key = `${r},${c}`;
         if (!cellOccupancy[key]) cellOccupancy[key] = [];
@@ -1040,7 +1016,6 @@
       });
     });
 
-    // Gambar ulang semua pion
     Object.entries(cellOccupancy).forEach(([key, list]) => {
       const container = cellElements[key];
       if (!container) return;
@@ -1083,12 +1058,11 @@
     setTimeout(async () => {
       isRollingLocal = false;
       const newSixes = rolled === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
-      const roomRef = doc(db, 'ludo_rooms', roomData.code);
+      const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
 
-      // Jika dapat angka 6 tiga kali berturut-turut, hangus & ganti giliran
       if (newSixes >= 3) {
         const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
-        await updateDoc(roomRef, {
+        await update(roomRef, {
           diceValue: rolled,
           consecutiveSixes: 0,
           turnIndex: nextTurn,
@@ -1104,10 +1078,9 @@
         .map((step, idx) => canTokenMove(step, rolled) ? idx : -1)
         .filter(idx => idx !== -1);
 
-      // Jika tidak ada pion yang bisa jalan, otomatis oper giliran
       if (movableIndices.length === 0) {
         const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
-        await updateDoc(roomRef, {
+        await update(roomRef, {
           diceValue: rolled,
           consecutiveSixes: 0,
           turnIndex: nextTurn,
@@ -1118,8 +1091,7 @@
         return;
       }
 
-      // Jika hanya ada 1 pion yang bisa jalan (atau semua pion di markas keluar dengan 6), jalankan otomatis agar cepat
-      await updateDoc(roomRef, {
+      await update(roomRef, {
         diceValue: rolled,
         consecutiveSixes: newSixes,
         turnPhase: 'move',
@@ -1150,7 +1122,6 @@
     let capturedOpponent = false;
     let reachedGoal = nextStep === 56;
 
-    // Cek apakah memakan pion lawan di lintasan utama (bukan petak aman)
     if (nextStep >= 0 && nextStep <= 50) {
       const myGlobalIdx = getGlobalTrackIndex(me.color, nextStep);
       const isSafe = SAFE_INDICES.includes(myGlobalIdx);
@@ -1163,7 +1134,7 @@
               const otherGlobalIdx = getGlobalTrackIndex(other.color, otherStep);
               if (otherGlobalIdx === myGlobalIdx) {
                 capturedOpponent = true;
-                return -1; // Kembalikan pion lawan ke markas
+                return -1;
               }
             }
             return otherStep;
@@ -1172,12 +1143,11 @@
       }
     }
 
-    // Cek kondisi menang (semua 4 pion mencapai step 56)
     const isWinner = updatedTokens[me.color].every(s => s === 56);
-    const roomRef = doc(db, 'ludo_rooms', roomData.code);
+    const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
 
     if (isWinner) {
-      await updateDoc(roomRef, {
+      await update(roomRef, {
         tokens: updatedTokens,
         status: 'finished',
         winner: { id: me.id, name: me.name, color: me.color },
@@ -1187,7 +1157,6 @@
       return;
     }
 
-    // Bonus lempar dadu jika dapat angka 6, memakan lawan, atau masuk finis
     const getsBonusRoll = (dice === 6) || capturedOpponent || reachedGoal;
     const nextTurnIndex = getsBonusRoll
       ? roomData.turnIndex
@@ -1198,7 +1167,7 @@
     else if (reachedGoal) statusMsg = `⭐ Pion ${me.name} masuk finis! Bonus lempar dadu!`;
     else if (dice === 6) statusMsg = `🎲 Angka 6! ${me.name} dapat bonus lempar dadu!`;
 
-    await updateDoc(roomRef, {
+    await update(roomRef, {
       tokens: updatedTokens,
       turnIndex: nextTurnIndex,
       turnPhase: 'roll',
@@ -1210,7 +1179,7 @@
   }
 
   // Pulihkan sesi room otomatis jika halaman di-refresh di HP
-  if (currentRoomCode && db) {
+  if (currentRoomCode) {
     subscribeToRoom(currentRoomCode);
   }
 </script>
