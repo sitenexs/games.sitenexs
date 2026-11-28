@@ -3,21 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Panel Cheat Dadu - Ludo Testing</title>
+  <title>Panel Cheat Dadu - Ludo Kids Toybox</title>
   <style>
     :root {
-      --bg-page: #f3f5f9;
+      --bg-sky: #e0f2fe;
       --bg-card: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border-soft: #e2e8f0;
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-clay: inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 10px rgba(15, 23, 42, 0.08);
+      --bg-soft: #f0f9ff;
+      --text-ink: #1e293b;
+      --text-soft: #64748b;
+      --border-toy: #bae6fd;
 
-      --primary: #2563eb;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
+      --toy-blue: #38bdf8;
+      --toy-blue-deep: #0284c7;
+      --toy-green: #4ade80;
+      --toy-green-deep: #16a34a;
+      --toy-yellow: #facc15;
+      --toy-yellow-deep: #ca8a04;
+      --toy-red: #fb7185;
+      --toy-red-deep: #e11d48;
+      --toy-purple: #c084fc;
+      --toy-purple-deep: #9333ea;
+
+      --shadow-toy:
+        0 10px 25px rgba(2, 132, 199, 0.14),
+        0 4px 0 #bae6fd,
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+
+      --btn-3d:
+        0 4px 0 rgba(15, 23, 42, 0.14),
+        0 8px 16px rgba(15, 23, 42, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -25,67 +40,193 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Fredoka', 'Nunito', 'Segoe UI', Roboto, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg-page);
-      color: var(--text-main);
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, #fef08a 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, #bae6fd 0%, transparent 36%),
+        radial-gradient(circle at 80% 88%, #fbcfe8 0%, transparent 35%),
+        linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      color: var(--text-ink);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
 
-    .card {
+    .toy-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--bg-card);
-      border-radius: 14px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      border: 2.5px solid var(--border-toy);
+      box-shadow: var(--shadow-toy);
       padding: 18px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .header {
+    .toy-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 2px dashed #e0f2fe;
     }
 
-    .header h1 {
+    .toy-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       font-size: 17px;
       font-weight: 800;
+      color: #0f172a;
     }
 
-    .badge {
+    .title-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #fde047, #facc15);
+      border: 2px solid #fef08a;
+      box-shadow: 0 3px 0 #ca8a04;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #713f12;
+    }
+
+    .status-pill {
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #334155;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
     }
 
-    .badge.online {
+    .status-pill.online {
       background: #dcfce7;
       color: #15803d;
+      border-color: #86efac;
     }
 
-    .form-group {
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .status-pill.online .status-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .section-box {
       margin-bottom: 14px;
     }
 
-    .form-group label {
-      display: block;
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-soft);
+      margin-bottom: 7px;
+    }
+
+    /* Pilihan Room Tersedia */
+    .room-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 2px 2px 6px;
+      margin-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .room-choice-chip {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .room-choice-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--toy-blue);
+      background: #f0f9ff;
+    }
+
+    .room-choice-chip:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .room-choice-chip.active {
+      background: linear-gradient(145deg, #e0f2fe, #bae6fd);
+      border-color: var(--toy-blue-deep);
+      box-shadow: 0 3px 0 var(--toy-blue-deep);
+    }
+
+    .chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .chip-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--toy-blue-deep);
+      border: 1px solid #bae6fd;
+    }
+
+    .chip-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-rooms-box {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      color: var(--text-soft);
     }
 
     .row-input {
@@ -93,185 +234,305 @@
       gap: 8px;
     }
 
-    .input-box {
+    .toy-input {
       width: 100%;
       padding: 11px 12px;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       background: #f8fafc;
-      color: var(--text-main);
+      color: var(--text-ink);
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    .input-box.code {
+    .toy-input:focus {
+      border-color: var(--toy-blue-deep);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    }
+
+    .toy-input.code {
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       text-align: center;
     }
 
-    .btn {
-      padding: 11px 14px;
+    .toy-btn {
+      padding: 11px 15px;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: var(--shadow-clay);
-      transition: transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .toy-btn:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: var(--primary);
+    .toy-btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1, 0 8px 14px rgba(2, 132, 199, 0.25);
     }
 
-    .btn-danger {
-      background: #fee2e2;
-      color: #b91c1c;
+    .btn-sky:active {
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .btn-soft-red {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #be123c;
       width: 100%;
-      box-shadow: none;
-      border: 1px solid #fecaca;
+      border: 2px solid #fda4af;
+      box-shadow: 0 3px 0 #fb7185;
     }
 
-    .status-panel {
-      background: #f8fafc;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
-      font-size: 13px;
+    .btn-soft-red:active {
+      box-shadow: 0 1px 0 #fb7185;
     }
 
-    .status-row {
+    /* Area Kontrol Smooth Reveal */
+    .control-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .control-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .control-drawer-inner {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .info-banner {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.85);
+    }
+
+    .info-line {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       margin-bottom: 6px;
     }
 
-    .status-row:last-child {
+    .info-line:last-child {
       margin-bottom: 0;
     }
 
-    .dice-grid {
+    .dice-pad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .dice-btn {
-      background: #ffffff;
-      border: 2px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 14px 8px;
+    .dice-pad-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 8px;
       text-align: center;
       cursor: pointer;
-      box-shadow: var(--shadow-clay);
-      transition: all 0.15s;
+      box-shadow: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
     }
 
-    .dice-btn:active {
-      transform: scale(0.95);
+    .dice-pad-btn:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
     }
 
-    .dice-btn.selected {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
+    .dice-pad-btn:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 #cbd5e1;
     }
 
-    .dice-btn .icon {
-      font-size: 28px;
-      display: block;
-      line-height: 1.1;
+    .dice-pad-btn.selected {
+      background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%);
+      border-color: #eab308;
+      box-shadow: 0 4px 0 #ca8a04, 0 8px 16px rgba(234, 179, 8, 0.28);
+      transform: translateY(-2px);
     }
 
-    .dice-btn .num {
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 4px;
-      display: block;
+    .mini-die-face {
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      padding: 4px;
+      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.12);
     }
 
-    .toast {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 8px;
+    .mini-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e293b;
+    }
+
+    .mini-pip.accent {
+      background: #e11d48;
+    }
+
+    .dice-pad-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .dice-pad-btn.selected .dice-pad-label {
+      color: #854d0e;
+    }
+
+    .toast-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
       text-align: center;
       background: #dcfce7;
       color: #15803d;
+      border: 1.5px solid #86efac;
       display: none;
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .toast.error {
-      background: #fee2e2;
-      color: #b91c1c;
+    .toast-banner.error {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
   </style>
 </head>
 <body>
 
-<div class="card">
-  <div class="header">
-    <h1>🎛️ CHEAT DADU LUDO</h1>
-    <span id="connBadge" class="badge">Menghubungkan...</span>
+<div class="toy-card">
+  <div class="toy-header">
+    <div class="toy-title">
+      <span class="title-icon-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4"></path>
+          <path d="m16.2 7.8 2.9-2.9"></path>
+          <path d="M18 12h4"></path>
+          <path d="m16.2 16.2 2.9 2.9"></path>
+          <path d="M12 18v4"></path>
+          <path d="m4.9 19.1 2.9-2.9"></path>
+          <path d="M2 12h4"></path>
+          <path d="m4.9 4.9 2.9 2.9"></path>
+          <circle cx="12" cy="12" r="3" fill="#fef08a"></circle>
+        </svg>
+      </span>
+      <span>LUDO TOYBOX CHEAT</span>
+    </div>
+    <span id="connBadge" class="status-pill">
+      <span class="status-dot"></span>
+      <span id="connText">Menghubungkan...</span>
+    </span>
   </div>
 
-  <div class="form-group">
-    <label>KODE ROOM AKTIF</label>
+  <!-- DAFTAR ROOM TERSEDIA BERBENTUK PILIHAN -->
+  <div class="section-box">
+    <div class="section-label">
+      <span>ROOM AKTIF TERSEDIA (PILIH LANGSUNG)</span>
+      <span id="roomCountLabel" style="color: var(--toy-blue-deep);">0 Room</span>
+    </div>
+    <div id="roomChoicesContainer" class="room-choices">
+      <div class="empty-rooms-box">Memuat daftar room online...</div>
+    </div>
+
+    <label class="section-label" style="margin-top: 6px;">ATAU KETIK KODE ROOM MANUAL</label>
     <div class="row-input">
-      <input type="text" id="roomInput" class="input-box code" placeholder="KODE 6 HURUF" maxlength="6" />
-      <button id="connectRoomBtn" class="btn btn-primary" style="white-space: nowrap;">Hubungkan</button>
+      <input type="text" id="roomInput" class="toy-input code" placeholder="KODE 6 HURUF" maxlength="6" />
+      <button id="connectRoomBtn" class="toy-btn btn-sky" style="white-space: nowrap;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span>Pilih</span>
+      </button>
     </div>
   </div>
 
-  <div id="controlArea" style="display: none;">
-    <div class="status-panel">
-      <div class="status-row">
-        <span style="color: var(--text-muted);">Giliran Saat Ini:</span>
-        <strong id="currentTurnLabel">-</strong>
+  <!-- AREA KONTROL CHEAT -->
+  <div id="controlDrawer" class="control-drawer">
+    <div class="control-drawer-inner">
+      <div class="info-banner">
+        <div class="info-line">
+          <span style="color: var(--text-soft); font-weight: 700;">Giliran Aktif:</span>
+          <strong id="currentTurnLabel">-</strong>
+        </div>
+        <div class="info-line">
+          <span style="color: var(--text-soft); font-weight: 700;">Dadu Terkunci:</span>
+          <strong id="activeCheatLabel" style="color: var(--toy-blue-deep);">Acak Normal</strong>
+        </div>
       </div>
-      <div class="status-row">
-        <span style="color: var(--text-muted);">Cheat Aktif Berikutnya:</span>
-        <strong id="activeCheatLabel" style="color: var(--primary);">Tidak Ada (Acak)</strong>
+
+      <div class="section-box">
+        <label class="section-label">TARGET WARNA PEMAIN</label>
+        <select id="targetColorSelect" class="toy-input">
+          <option value="">Semua Pemain (Siapa Saja yang Lempar)</option>
+          <option value="red">Merah (Red)</option>
+          <option value="green">Hijau (Green)</option>
+          <option value="yellow">Kuning (Yellow)</option>
+          <option value="blue">Biru (Blue)</option>
+        </select>
       </div>
-    </div>
 
-    <div class="form-group">
-      <label>BERLAKU UNTUK PEMAIN WARNA:</label>
-      <select id="targetColorSelect" class="input-box">
-        <option value="">Semua Pemain (Siapa Saja yang Lempar)</option>
-        <option value="red">Merah (Red)</option>
-        <option value="green">Hijau (Green)</option>
-        <option value="yellow">Kuning (Yellow)</option>
-        <option value="blue">Biru (Blue)</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>PILIH ANGKA DADU YANG AKAN KELUAR:</label>
-      <div class="dice-grid" id="diceGrid">
-        <div class="dice-btn" data-val="1"><span class="icon">⚀</span><span class="num">Angka 1</span></div>
-        <div class="dice-btn" data-val="2"><span class="icon">⚁</span><span class="num">Angka 2</span></div>
-        <div class="dice-btn" data-val="3"><span class="icon">⚂</span><span class="num">Angka 3</span></div>
-        <div class="dice-btn" data-val="4"><span class="icon">⚃</span><span class="num">Angka 4</span></div>
-        <div class="dice-btn" data-val="5"><span class="icon">⚄</span><span class="num">Angka 5</span></div>
-        <div class="dice-btn" data-val="6"><span class="icon">⚅</span><span class="num">Angka 6</span></div>
+      <div class="section-box">
+        <label class="section-label">ATUR ANGKA DADU BERIKUTNYA</label>
+        <div class="dice-pad" id="diceGrid"></div>
       </div>
-    </div>
 
-    <button id="resetCheatBtn" class="btn btn-danger">🔄 Reset ke Dadu Normal (Acak)</button>
+      <button id="resetCheatBtn" class="toy-btn btn-soft-red">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>Kembali ke Dadu Acak Normal</span>
+      </button>
+    </div>
   </div>
 
-  <div id="toastMsg" class="toast"></div>
+  <div id="toastMsg" class="toast-banner"></div>
 </div>
 
 <script type="module">
@@ -295,38 +556,127 @@
   const rtdb = getDatabase(app);
 
   const connBadge = document.getElementById('connBadge');
+  const connText = document.getElementById('connText');
+  const roomCountLabel = document.getElementById('roomCountLabel');
+  const roomChoicesContainer = document.getElementById('roomChoicesContainer');
   const roomInput = document.getElementById('roomInput');
   const connectRoomBtn = document.getElementById('connectRoomBtn');
-  const controlArea = document.getElementById('controlArea');
+  const controlDrawer = document.getElementById('controlDrawer');
   const currentTurnLabel = document.getElementById('currentTurnLabel');
   const activeCheatLabel = document.getElementById('activeCheatLabel');
   const targetColorSelect = document.getElementById('targetColorSelect');
-  const diceBtns = document.querySelectorAll('.dice-btn');
+  const diceGrid = document.getElementById('diceGrid');
   const resetCheatBtn = document.getElementById('resetCheatBtn');
   const toastMsg = document.getElementById('toastMsg');
 
   const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
+  const PIP_LAYOUT = {
+    1: [4],
+    2: [2, 6],
+    3: [2, 4, 6],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8]
+  };
+
   let activeRoomRef = null;
   let connectedCode = null;
+  let availableRoomsCache = [];
+
+  // Bangun tombol dadu berkarakter mainan anak-anak
+  for (let val = 1; val <= 6; val++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dice-pad-btn';
+    btn.dataset.val = val;
+
+    let pipsHtml = '<div class="mini-die-face">';
+    for (let i = 0; i < 9; i++) {
+      if (PIP_LAYOUT[val].includes(i)) {
+        const isAccent = (val === 1 || val === 6);
+        pipsHtml += `<span class="mini-pip ${isAccent ? 'accent' : ''}"></span>`;
+      } else {
+        pipsHtml += '<span></span>';
+      }
+    }
+    pipsHtml += '</div>';
+
+    btn.innerHTML = `${pipsHtml}<span class="dice-pad-label">Angka ${val}</span>`;
+    btn.addEventListener('click', () => handleSetForcedDice(val));
+    diceGrid.appendChild(btn);
+  }
 
   onValue(ref(rtdb, ".info/connected"), (snap) => {
     if (snap.val() === true) {
-      connBadge.textContent = connectedCode ? `Room: ${connectedCode}` : "Server Online";
-      connBadge.className = "badge online";
+      connText.textContent = connectedCode ? `Room ${connectedCode}` : "Server Online";
+      connBadge.className = "status-pill online";
     } else {
-      connBadge.textContent = "Terputus";
-      connBadge.className = "badge";
+      connText.textContent = "Terputus";
+      connBadge.className = "status-pill";
     }
   });
 
   function showToast(text, isError = false) {
     toastMsg.textContent = text;
-    toastMsg.className = isError ? 'toast error' : 'toast';
+    toastMsg.className = isError ? 'toast-banner error' : 'toast-banner';
     toastMsg.style.display = 'block';
-    setTimeout(() => { toastMsg.style.display = 'none'; }, 3500);
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { toastMsg.style.display = 'none'; }, 3200);
   }
 
-  // Otomatis ambil kode room dari localStorage jika dibuka di HP yang sama
+  // Dengarkan semua room aktif secara real-time untuk ditampilkan sebagai pilihan
+  onValue(ref(rtdb, 'ludo_rooms'), (snap) => {
+    const rawRooms = snap.val();
+    if (!rawRooms) {
+      availableRoomsCache = [];
+      renderRoomChoices([]);
+      return;
+    }
+
+    const now = Date.now();
+    const list = Object.values(rawRooms)
+      .filter(r => r && r.code && r.status !== 'finished' && (!r.updatedAt || (now - r.updatedAt) < 1000 * 60 * 60 * 12))
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    availableRoomsCache = list;
+    renderRoomChoices(list);
+  });
+
+  function renderRoomChoices(rooms) {
+    roomCountLabel.textContent = `${rooms.length} Room`;
+    roomChoicesContainer.innerHTML = '';
+
+    if (!rooms.length) {
+      roomChoicesContainer.innerHTML = `<div class="empty-rooms-box">Belum ada room aktif. Buat room di game utama atau ketik kode di bawah.</div>`;
+      return;
+    }
+
+    rooms.forEach(room => {
+      const players = room.players ? Object.values(room.players) : [];
+      const hostName = players[0]?.name || 'Pemain';
+      const stateLabel = room.status === 'waiting' ? 'Menunggu' : 'Main';
+      const isSelected = connectedCode === room.code;
+
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `room-choice-chip ${isSelected ? 'active' : ''}`;
+      chip.innerHTML = `
+        <div class="chip-top">
+          <span>${room.code}</span>
+          <span class="chip-tag">${stateLabel}</span>
+        </div>
+        <div class="chip-sub">${hostName} • ${players.length}/${room.maxPlayers || 4} org</div>
+      `;
+
+      chip.addEventListener('click', () => {
+        roomInput.value = room.code;
+        connectToRoom(room.code);
+      });
+
+      roomChoicesContainer.appendChild(chip);
+    });
+  }
+
   const savedCode = localStorage.getItem('ludo_room_code');
   if (savedCode) {
     roomInput.value = savedCode;
@@ -345,19 +695,22 @@
       const snap = await get(roomRef);
       if (!snap.exists()) {
         showToast("Room tidak ditemukan!", true);
-        controlArea.style.display = 'none';
+        controlDrawer.classList.remove('open');
         return;
       }
 
       if (activeRoomRef) off(activeRoomRef);
       activeRoomRef = roomRef;
       connectedCode = code;
-      connBadge.textContent = `Room: ${code}`;
-      controlArea.style.display = 'block';
+      connText.textContent = `Room ${code}`;
+      controlDrawer.classList.add('open');
+      renderRoomChoices(availableRoomsCache);
 
       onValue(activeRoomRef, (snapshot) => {
         if (!snapshot.exists()) {
-          controlArea.style.display = 'none';
+          controlDrawer.classList.remove('open');
+          connectedCode = null;
+          renderRoomChoices(availableRoomsCache);
           showToast("Room sudah ditutup.", true);
           return;
         }
@@ -370,7 +723,7 @@
           ? `${activePlayer.name} (${COLOR_LABELS[activePlayer.color]})`
           : '-';
 
-        diceBtns.forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.dice-pad-btn').forEach(b => b.classList.remove('selected'));
 
         if (data.forcedDice && data.forcedDice.value) {
           const targetText = data.forcedDice.targetColor
@@ -379,11 +732,11 @@
           activeCheatLabel.textContent = `Angka ${data.forcedDice.value} (${targetText})`;
           activeCheatLabel.style.color = '#16a34a';
 
-          const activeBtn = document.querySelector(`.dice-btn[data-val="${data.forcedDice.value}"]`);
+          const activeBtn = document.querySelector(`.dice-pad-btn[data-val="${data.forcedDice.value}"]`);
           if (activeBtn) activeBtn.classList.add('selected');
         } else {
-          activeCheatLabel.textContent = "Tidak Ada (Acak)";
-          activeCheatLabel.style.color = '#64748b';
+          activeCheatLabel.textContent = "Acak Normal";
+          activeCheatLabel.style.color = '#0284c7';
         }
       });
 
@@ -394,29 +747,26 @@
     }
   }
 
-  diceBtns.forEach(btn => {
-    btn.addEventListener('click', async () => {
-      if (!connectedCode) return showToast("Hubungkan kode room terlebih dahulu!", true);
-      const val = parseInt(btn.dataset.val, 10);
-      const targetColor = targetColorSelect.value || null;
+  async function handleSetForcedDice(val) {
+    if (!connectedCode) return showToast("Pilih room terlebih dahulu!", true);
+    const targetColor = targetColorSelect.value || null;
 
-      await update(ref(rtdb, `ludo_rooms/${connectedCode}`), {
-        forcedDice: {
-          value: val,
-          targetColor: targetColor
-        }
-      });
-
-      showToast(`Dadu berikutnya diatur ke angka ${val}!`);
+    await update(ref(rtdb, `ludo_rooms/${connectedCode}`), {
+      forcedDice: {
+        value: val,
+        targetColor: targetColor
+      }
     });
-  });
+
+    showToast(`Dadu berikutnya diatur ke angka ${val}!`);
+  }
 
   resetCheatBtn.addEventListener('click', async () => {
     if (!connectedCode) return;
     await update(ref(rtdb, `ludo_rooms/${connectedCode}`), {
       forcedDice: null
     });
-    showToast("Cheat dimatikan, dadu kembali acak.");
+    showToast("Dadu dikembalikan ke mode acak normal.");
   });
 </script>
 
