@@ -514,7 +514,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
   import {
-    getDatabase, ref, set, get, update, onValue, off
+    getDatabase, doc, ref, set, get, update, onValue, off
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -534,7 +534,6 @@
 
   const connStatus = document.getElementById('connStatus');
 
-  // Pantau status koneksi Firebase Realtime Database secara langsung
   const connectedRef = ref(rtdb, ".info/connected");
   onValue(connectedRef, (snap) => {
     if (snap.val() === true) {
@@ -773,6 +772,7 @@
         },
         turnIndex: 0,
         diceValue: null,
+        forcedDice: null,
         turnPhase: 'roll',
         consecutiveSixes: 0,
         winner: null,
@@ -1040,7 +1040,7 @@
   }
 
   // =========================================================================
-  // AKSI LEMPAR DADU
+  // AKSI LEMPAR DADU (MENDUKUNG CHEAT TESTING forcedDice)
   // =========================================================================
   diceBtn.addEventListener('click', async () => {
     if (!roomData || roomData.status !== 'playing') return;
@@ -1053,16 +1053,28 @@
     isRollingLocal = true;
     diceBtn.classList.add('rolling');
 
-    const rolled = Math.floor(Math.random() * 6) + 1;
+    // Cek apakah ada angka dadu yang diset dari halaman cheat.html
+    let rolled = Math.floor(Math.random() * 6) + 1;
+    let usedCheat = false;
+    if (roomData.forcedDice && typeof roomData.forcedDice === 'object') {
+      if (roomData.forcedDice.value >= 1 && roomData.forcedDice.value <= 6) {
+        if (!roomData.forcedDice.targetColor || roomData.forcedDice.targetColor === me.color) {
+          rolled = roomData.forcedDice.value;
+          usedCheat = true;
+        }
+      }
+    }
 
     setTimeout(async () => {
       isRollingLocal = false;
       const newSixes = rolled === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
       const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
+      const clearCheatPayload = usedCheat ? { forcedDice: null } : {};
 
       if (newSixes >= 3) {
         const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
         await update(roomRef, {
+          ...clearCheatPayload,
           diceValue: rolled,
           consecutiveSixes: 0,
           turnIndex: nextTurn,
@@ -1081,6 +1093,7 @@
       if (movableIndices.length === 0) {
         const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
         await update(roomRef, {
+          ...clearCheatPayload,
           diceValue: rolled,
           consecutiveSixes: 0,
           turnIndex: nextTurn,
@@ -1092,6 +1105,7 @@
       }
 
       await update(roomRef, {
+        ...clearCheatPayload,
         diceValue: rolled,
         consecutiveSixes: newSixes,
         turnPhase: 'move',
