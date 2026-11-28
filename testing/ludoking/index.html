@@ -196,6 +196,44 @@
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
     }
 
+    /* Pemilih Warna Pion */
+    .color-picker-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .color-option-btn {
+      padding: 9px 6px;
+      border-radius: 9px;
+      border: 2px solid var(--border-soft);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .color-option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .color-option-btn.selected {
+      background: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 3px 0 #0f172a;
+    }
+
+    .color-option-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
     .btn {
       width: 100%;
       padding: 12px;
@@ -240,6 +278,38 @@
       color: var(--text-main);
       border: 1px solid var(--border-soft);
       box-shadow: none;
+    }
+
+    .btn-mini {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-mini:active {
+      transform: scale(0.95);
+    }
+
+    .btn-mini.bot-add {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .btn-mini.bot-remove {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
     }
 
     .divider {
@@ -312,6 +382,22 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .player-slot-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-bot {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
     }
 
     .color-dot {
@@ -527,7 +613,6 @@
       100% { transform: translateY(-3.5px) scale(1.14); }
     }
 
-    /* Pion melayang mulus lintas petak menggunakan requestAnimationFrame */
     .flying-pawn {
       position: absolute;
       z-index: 60;
@@ -671,6 +756,16 @@
     <div class="form-group">
       <label>NAMA PEMAIN KAMU</label>
       <input type="text" id="playerNameInput" class="input-box" placeholder="Masukkan nama panggilan..." maxlength="15" />
+    </div>
+
+    <div class="form-group">
+      <label>PILIH WARNA PION KAMU</label>
+      <div class="color-picker-row" id="colorPickerRow">
+        <button type="button" class="color-option-btn selected" data-color="red"><span class="color-dot" style="background:var(--red)"></span>Merah</button>
+        <button type="button" class="color-option-btn" data-color="green"><span class="color-dot" style="background:var(--green)"></span>Hijau</button>
+        <button type="button" class="color-option-btn" data-color="yellow"><span class="color-dot" style="background:var(--yellow)"></span>Kuning</button>
+        <button type="button" class="color-option-btn" data-color="blue"><span class="color-dot" style="background:var(--blue)"></span>Biru</button>
+      </div>
     </div>
 
     <div class="form-group">
@@ -818,13 +913,11 @@
     return audioCtx;
   }
 
-  // Suara benturan dadu asli di atas papan (filtered noise + ivory click)
   function triggerDieImpact(timeOffset, intensity = 1, pitchFactor = 1) {
     const ctx = ensureAudio();
     if (!ctx || !noiseBufferCache) return;
     const t = ctx.currentTime + timeOffset;
 
-    // 1. Gesekan / impact permukaan noise tersaring
     const noise = ctx.createBufferSource();
     noise.buffer = noiseBufferCache;
 
@@ -844,7 +937,6 @@
     noise.start(t);
     noise.stop(t + 0.036);
 
-    // 2. Ketukan padat gading/plastik dadu
     const osc = ctx.createOscillator();
     const oscGain = ctx.createGain();
     osc.type = 'sine';
@@ -861,7 +953,6 @@
     osc.stop(t + 0.03);
   }
 
-  // Rangkaian suara lemparan dadu asli: kocokan cepat lalu memantul & berhenti
   function playRealisticDiceThrow() {
     ensureAudio();
     const events = [
@@ -877,7 +968,6 @@
     events.forEach(ev => triggerDieImpact(ev.at, ev.amp, ev.pitch));
   }
 
-  // Suara pion melompat lembut per petak
   function playHopSound(stepPitch = 0) {
     const ctx = ensureAudio();
     if (!ctx) return;
@@ -981,6 +1071,7 @@
   // =========================================================================
   const COLORS = ['red', 'green', 'yellow', 'blue'];
   const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
+  const BOT_NAMES = ['Bot Milo', 'Bot Luna', 'Bot Kiko'];
 
   const MAIN_TRACK = [
     [6,1],[6,2],[6,3],[6,4],[6,5],
@@ -1023,12 +1114,16 @@
     localStorage.setItem('ludo_player_id', myPlayerId);
   }
 
+  let selectedColor = localStorage.getItem('ludo_selected_color') || 'red';
+  if (!COLORS.includes(selectedColor)) selectedColor = 'red';
+
   let currentRoomCode = localStorage.getItem('ludo_room_code') || null;
   let roomData = null;
   let activeRoomRef = null;
   let isRollingLocal = false;
   let isAnimatingHop = false;
   let renderedTokensSnapshot = null;
+  let botTurnTimer = null;
 
   // =========================================================================
   // DOM ELEMENTS
@@ -1038,6 +1133,7 @@
   const gameView = document.getElementById('gameView');
 
   const playerNameInput = document.getElementById('playerNameInput');
+  const colorOptionBtns = document.querySelectorAll('.color-option-btn');
   const maxPlayersSelect = document.getElementById('maxPlayersSelect');
   const createRoomBtn = document.getElementById('createRoomBtn');
   const roomCodeInput = document.getElementById('roomCodeInput');
@@ -1060,6 +1156,22 @@
   const diceBtn = document.getElementById('diceBtn');
 
   playerNameInput.value = localStorage.getItem('ludo_player_name') || '';
+
+  function syncColorPickerUI() {
+    colorOptionBtns.forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.color === selectedColor);
+    });
+  }
+  syncColorPickerUI();
+
+  colorOptionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      selectedColor = btn.dataset.color;
+      localStorage.setItem('ludo_selected_color', selectedColor);
+      syncColorPickerUI();
+    });
+  });
 
   function showError(msg) {
     lobbyError.textContent = msg;
@@ -1245,7 +1357,7 @@
   }
 
   // =========================================================================
-  // REALTIME DATABASE SYNC (BUAT / GABUNG / LISTENER / HAPUS ROOM)
+  // REALTIME DATABASE SYNC (BUAT / GABUNG / BOT / LISTENER / HAPUS ROOM)
   // =========================================================================
   createRoomBtn.addEventListener('click', async () => {
     ensureAudio();
@@ -1253,6 +1365,7 @@
     if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
 
     localStorage.setItem('ludo_player_name', name);
+    localStorage.setItem('ludo_selected_color', selectedColor);
     createRoomBtn.disabled = true;
 
     try {
@@ -1265,7 +1378,7 @@
         maxPlayers,
         status: 'waiting',
         players: [
-          { id: myPlayerId, name, color: 'red' }
+          { id: myPlayerId, name, color: selectedColor, isBot: false }
         ],
         tokens: {
           red: [-1, -1, -1, -1],
@@ -1328,11 +1441,17 @@
         }
 
         const usedColors = playersList.map(p => p.color);
-        const availableColor = COLORS.find(c => !usedColors.includes(c));
+        const chosenColor = !usedColors.includes(selectedColor)
+          ? selectedColor
+          : COLORS.find(c => !usedColors.includes(c));
+
+        selectedColor = chosenColor;
+        localStorage.setItem('ludo_selected_color', selectedColor);
+        syncColorPickerUI();
 
         const updatedPlayers = [
           ...playersList,
-          { id: myPlayerId, name, color: availableColor }
+          { id: myPlayerId, name, color: chosenColor, isBot: false }
         ];
 
         await update(roomRef, {
@@ -1375,6 +1494,7 @@
         renderWaitingRoom();
       } else {
         handleGameStateUpdate();
+        scheduleBotTurnIfNeeded();
       }
     }, (err) => {
       console.error("RTDB error:", err);
@@ -1384,6 +1504,7 @@
   }
 
   async function deleteRoomAndLeave() {
+    clearTimeout(botTurnTimer);
     const codeToDelete = currentRoomCode || (roomData && roomData.code);
     if (activeRoomRef) off(activeRoomRef);
     activeRoomRef = null;
@@ -1408,6 +1529,7 @@
       deleteRoomAndLeave();
       return;
     }
+    clearTimeout(botTurnTimer);
     if (activeRoomRef) off(activeRoomRef);
     activeRoomRef = null;
     currentRoomCode = null;
@@ -1429,13 +1551,53 @@
   });
 
   // =========================================================================
-  // RENDER WAITING ROOM
+  // RENDER WAITING ROOM & MANAJEMEN BOT SEBAGAI PEMAIN DI DATABASE
   // =========================================================================
+  async function addBotToSlot(slotIndex) {
+    if (!roomData || roomData.hostId !== myPlayerId) return;
+    const playersList = roomData.players || [];
+    if (playersList.length >= roomData.maxPlayers) return;
+
+    const usedColors = playersList.map(p => p.color);
+    const freeColor = COLORS.find(c => !usedColors.includes(c));
+    if (!freeColor) return;
+
+    const botIndex = playersList.filter(p => p.isBot).length;
+    const botPlayer = {
+      id: `bot_${freeColor}_${Date.now().toString(36).slice(-4)}`,
+      name: BOT_NAMES[botIndex % BOT_NAMES.length],
+      color: freeColor,
+      isBot: true
+    };
+
+    const updatedPlayers = [...playersList, botPlayer];
+    await update(ref(rtdb, `ludo_rooms/${roomData.code}`), {
+      players: updatedPlayers,
+      lastMessage: `${botPlayer.name} (${COLOR_LABELS[freeColor]}) ditambahkan ke room.`,
+      updatedAt: Date.now()
+    });
+  }
+
+  async function removeBotPlayer(botId) {
+    if (!roomData || roomData.hostId !== myPlayerId) return;
+    const playersList = roomData.players || [];
+    const target = playersList.find(p => p.id === botId);
+    const updatedPlayers = playersList.filter(p => p.id !== botId);
+
+    await update(ref(rtdb, `ludo_rooms/${roomData.code}`), {
+      players: updatedPlayers,
+      lastMessage: `${target ? target.name : 'Bot'} dihapus dari room.`,
+      updatedAt: Date.now()
+    });
+  }
+
   function renderWaitingRoom() {
     switchView('waiting');
     displayRoomCode.textContent = roomData.code;
 
+    const isHost = roomData.hostId === myPlayerId;
     playerListContainer.innerHTML = '';
+
     for (let i = 0; i < roomData.maxPlayers; i++) {
       const p = roomData.players[i];
       const slot = document.createElement('div');
@@ -1446,28 +1608,49 @@
         const hostSvg = p.id === roomData.hostId
           ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="#eab308" stroke="#a16207" stroke-width="1.8" stroke-linejoin="round"><polygon points="2 4 5 16 19 16 22 4 16 10 12 4 8 10 2 4"></polygon><line x1="5" y1="20" x2="19" y2="20"></line></svg>`
           : '';
+        const botTag = p.isBot ? `<span class="tag-bot">BOT</span>` : '';
+        const removeBtnHtml = (isHost && p.isBot)
+          ? `<button type="button" class="btn-mini bot-remove" data-remove-bot="${p.id}">Hapus Bot</button>`
+          : '';
+
         slot.innerHTML = `
           <div class="player-slot-left">
             <span class="color-dot" style="background: var(--${p.color})"></span>
             <span>${p.name}${isMe}</span>
             ${hostSvg}
+            ${botTag}
           </div>
-          <span style="color: var(--${p.color}-dark); font-size: 12px;">${COLOR_LABELS[p.color]}</span>
+          <div class="player-slot-right">
+            <span style="color: var(--${p.color}-dark); font-size: 12px;">${COLOR_LABELS[p.color]}</span>
+            ${removeBtnHtml}
+          </div>
         `;
       } else {
+        const addBotBtnHtml = isHost
+          ? `<button type="button" class="btn-mini bot-add" data-add-bot="${i}">+ Pakai Bot</button>`
+          : `<span style="font-size: 11px; color: var(--text-muted);">Kosong</span>`;
+
         slot.innerHTML = `
-          <div style="color: var(--text-muted); font-weight: 500;">Menunggu pemain ${i + 1}...</div>
-          <span style="font-size: 11px; color: var(--text-muted);">Kosong</span>
+          <div style="color: var(--text-muted); font-weight: 500;">Slot Pemain ${i + 1}</div>
+          ${addBotBtnHtml}
         `;
       }
       playerListContainer.appendChild(slot);
     }
 
-    if (roomData.hostId === myPlayerId) {
+    playerListContainer.querySelectorAll('[data-add-bot]').forEach(btn => {
+      btn.addEventListener('click', () => addBotToSlot(parseInt(btn.dataset.addBot, 10)));
+    });
+
+    playerListContainer.querySelectorAll('[data-remove-bot]').forEach(btn => {
+      btn.addEventListener('click', () => removeBotPlayer(btn.dataset.removeBot));
+    });
+
+    if (isHost) {
       startGameBtn.style.display = 'inline-flex';
       startGameBtn.disabled = roomData.players.length < 2;
       startGameText.textContent = roomData.players.length < 2
-        ? "Menunggu minimal 2 pemain..."
+        ? "Tambah Bot atau tunggu pemain..."
         : `Mulai Permainan (${roomData.players.length} Pemain)`;
     } else {
       startGameBtn.style.display = 'none';
@@ -1516,7 +1699,6 @@
 
       function tick(now) {
         const rawT = Math.min(1, (now - startTime) / duration);
-        // Ease-in-out mulus untuk posisi horizontal & vertikal
         const easeXY = rawT < 0.5
           ? 2 * rawT * rawT
           : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
@@ -1524,7 +1706,6 @@
         const curX = startPt.x + (endPt.x - startPt.x) * easeXY;
         const baseY = startPt.y + (endPt.y - startPt.y) * easeXY;
 
-        // Busur parabola loncatan ke atas
         const arcLift = Math.sin(rawT * Math.PI) * (pawnSize * 0.85);
         const scalePulse = 1 + Math.sin(rawT * Math.PI) * 0.24;
 
@@ -1588,7 +1769,6 @@
         const fromCoord = getCoordForToken(movedInfo.color, movedInfo.tokenIdx, prevStep);
         const toCoord = getCoordForToken(movedInfo.color, movedInfo.tokenIdx, s);
 
-        // Sembunyikan pion statis sementara saat pion terbang mulus melintasinya
         renderGameBoard(workingTokens, {
           color: movedInfo.color,
           tokenIdx: movedInfo.tokenIdx
@@ -1620,7 +1800,7 @@
   function renderGameBoard(tokensToDraw, hiddenMovingToken) {
     const me = roomData.players.find(p => p.id === myPlayerId);
     const activePlayer = roomData.players[roomData.turnIndex];
-    const isMyTurn = me && activePlayer && me.id === activePlayer.id && roomData.status === 'playing' && !isAnimatingHop;
+    const isMyTurn = me && activePlayer && me.id === activePlayer.id && !activePlayer.isBot && roomData.status === 'playing' && !isAnimatingHop;
 
     myRoleText.innerHTML = me
       ? `Warna Kamu: <span style="color: var(--${me.color}-dark); font-weight: 900;">${COLOR_LABELS[me.color]}</span>`
@@ -1700,7 +1880,7 @@
 
         if (canClick) {
           tokenEl.classList.add('movable');
-          tokenEl.addEventListener('click', () => handleMoveToken(item.tokenIdx));
+          tokenEl.addEventListener('click', () => executeTokenMove(activePlayer, item.tokenIdx));
         }
 
         container.appendChild(tokenEl);
@@ -1709,16 +1889,11 @@
   }
 
   // =========================================================================
-  // AKSI LEMPAR DADU (SUARA LEMPARAN DADU ASLI & CHEAT TESTING)
+  // LEMPAR DADU (PEMAIN & BOT + CHEAT TESTING)
   // =========================================================================
-  diceBtn.addEventListener('click', async () => {
-    ensureAudio();
-    if (!roomData || roomData.status !== 'playing' || isAnimatingHop) return;
-    const me = roomData.players.find(p => p.id === myPlayerId);
-    const activePlayer = roomData.players[roomData.turnIndex];
-
-    if (!me || !activePlayer || me.id !== activePlayer.id) return;
-    if (roomData.turnPhase !== 'roll' || isRollingLocal) return;
+  async function performDiceRollForActor(actorPlayer) {
+    if (!roomData || roomData.status !== 'playing' || isAnimatingHop || isRollingLocal) return;
+    if (roomData.turnPhase !== 'roll') return;
 
     isRollingLocal = true;
     diceBtn.classList.remove('rolling');
@@ -1734,7 +1909,7 @@
     let usedCheat = false;
     if (roomData.forcedDice && typeof roomData.forcedDice === 'object') {
       if (roomData.forcedDice.value >= 1 && roomData.forcedDice.value <= 6) {
-        if (!roomData.forcedDice.targetColor || roomData.forcedDice.targetColor === me.color) {
+        if (!roomData.forcedDice.targetColor || roomData.forcedDice.targetColor === actorPlayer.color) {
           rolled = roomData.forcedDice.value;
           usedCheat = true;
         }
@@ -1746,6 +1921,8 @@
       isRollingLocal = false;
       diceBtn.classList.remove('rolling');
       renderDiceFace(rolled);
+
+      if (!roomData || roomData.status !== 'playing') return;
 
       const newSixes = rolled === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
       const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
@@ -1759,14 +1936,14 @@
           consecutiveSixes: 0,
           turnIndex: nextTurn,
           turnPhase: 'roll',
-          lastMessage: `${me.name} dapat 6 tiga kali! Giliran hangus.`,
+          lastMessage: `${actorPlayer.name} dapat 6 tiga kali! Giliran hangus.`,
           updatedAt: Date.now()
         });
         return;
       }
 
-      const myTokens = roomData.tokens[me.color];
-      const movableIndices = myTokens
+      const actorTokens = roomData.tokens[actorPlayer.color] || [-1, -1, -1, -1];
+      const movableIndices = actorTokens
         .map((step, idx) => canTokenMove(step, rolled) ? idx : -1)
         .filter(idx => idx !== -1);
 
@@ -1778,7 +1955,7 @@
           consecutiveSixes: 0,
           turnIndex: nextTurn,
           turnPhase: 'roll',
-          lastMessage: `${me.name} lempar ${rolled} (tidak ada pion bisa jalan).`,
+          lastMessage: `${actorPlayer.name} lempar ${rolled} (tidak ada pion bisa jalan).`,
           updatedAt: Date.now()
         });
         return;
@@ -1789,41 +1966,48 @@
         diceValue: rolled,
         consecutiveSixes: newSixes,
         turnPhase: 'move',
-        lastMessage: `${me.name} melempar angka ${rolled}. Pilih pion!`,
+        lastMessage: `${actorPlayer.name} melempar angka ${rolled}.`,
         updatedAt: Date.now()
       });
     }, 560);
+  }
+
+  diceBtn.addEventListener('click', async () => {
+    ensureAudio();
+    if (!roomData || roomData.status !== 'playing') return;
+    const me = roomData.players.find(p => p.id === myPlayerId);
+    const activePlayer = roomData.players[roomData.turnIndex];
+    if (!me || !activePlayer || me.id !== activePlayer.id || activePlayer.isBot) return;
+    await performDiceRollForActor(activePlayer);
   });
 
   // =========================================================================
   // AKSI MENGGERAKKAN PION & CEK MAKAN LAWAN
   // =========================================================================
-  async function handleMoveToken(tokenIdx) {
-    ensureAudio();
+  async function executeTokenMove(actorPlayer, tokenIdx) {
     if (!roomData || roomData.turnPhase !== 'move' || isAnimatingHop) return;
-    const me = roomData.players.find(p => p.id === myPlayerId);
     const activePlayer = roomData.players[roomData.turnIndex];
-    if (!me || !activePlayer || me.id !== activePlayer.id) return;
+    if (!activePlayer || activePlayer.id !== actorPlayer.id) return;
 
     const dice = roomData.diceValue;
     const updatedTokens = JSON.parse(JSON.stringify(roomData.tokens));
-    const currentStep = updatedTokens[me.color][tokenIdx];
+    const currentStep = updatedTokens[actorPlayer.color][tokenIdx];
 
     if (!canTokenMove(currentStep, dice)) return;
 
     const nextStep = currentStep === -1 ? 0 : currentStep + dice;
-    updatedTokens[me.color][tokenIdx] = nextStep;
+    updatedTokens[actorPlayer.color][tokenIdx] = nextStep;
 
     let capturedOpponent = false;
     let reachedGoal = nextStep === 56;
 
     if (nextStep >= 0 && nextStep <= 50) {
-      const myGlobalIdx = getGlobalTrackIndex(me.color, nextStep);
+      const myGlobalIdx = getGlobalTrackIndex(actorPlayer.color, nextStep);
       const isSafe = SAFE_INDICES.includes(myGlobalIdx);
 
       if (!isSafe) {
         roomData.players.forEach(other => {
-          if (other.color === me.color) return;
+          if (other.color === actorPlayer.color) return;
           updatedTokens[other.color] = updatedTokens[other.color].map(otherStep => {
             if (otherStep >= 0 && otherStep <= 50) {
               const otherGlobalIdx = getGlobalTrackIndex(other.color, otherStep);
@@ -1838,15 +2022,15 @@
       }
     }
 
-    const isWinner = updatedTokens[me.color].every(s => s === 56);
+    const isWinner = updatedTokens[actorPlayer.color].every(s => s === 56);
     const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
 
     if (isWinner) {
       await update(roomRef, {
         tokens: updatedTokens,
         status: 'finished',
-        winner: { id: me.id, name: me.name, color: me.color },
-        lastMessage: `${me.name} memenangkan permainan!`,
+        winner: { id: actorPlayer.id, name: actorPlayer.name, color: actorPlayer.color, isBot: !!actorPlayer.isBot },
+        lastMessage: `${actorPlayer.name} memenangkan permainan!`,
         updatedAt: Date.now()
       });
       return;
@@ -1857,10 +2041,10 @@
       ? roomData.turnIndex
       : (roomData.turnIndex + 1) % roomData.players.length;
 
-    let statusMsg = `${me.name} melangkah ${dice} petak.`;
-    if (capturedOpponent) statusMsg = `${me.name} memakan pion lawan! Bonus lempar dadu!`;
-    else if (reachedGoal) statusMsg = `Pion ${me.name} masuk finis! Bonus lempar dadu!`;
-    else if (dice === 6) statusMsg = `Angka 6! ${me.name} dapat bonus lempar dadu!`;
+    let statusMsg = `${actorPlayer.name} melangkah ${dice} petak.`;
+    if (capturedOpponent) statusMsg = `${actorPlayer.name} memakan pion lawan! Bonus lempar dadu!`;
+    else if (reachedGoal) statusMsg = `Pion ${actorPlayer.name} masuk finis! Bonus lempar dadu!`;
+    else if (dice === 6) statusMsg = `Angka 6! ${actorPlayer.name} dapat bonus lempar dadu!`;
 
     await update(roomRef, {
       tokens: updatedTokens,
@@ -1871,6 +2055,70 @@
       lastMessage: statusMsg,
       updatedAt: Date.now()
     });
+  }
+
+  // =========================================================================
+  // LOGIKA OTOMATIS BOT (DIJALANKAN HOST AGAR SINKRON REAL-TIME KE SEMUA)
+  // =========================================================================
+  function chooseBestBotToken(botPlayer, diceValue) {
+    const mySteps = roomData.tokens[botPlayer.color] || [-1, -1, -1, -1];
+    const candidates = mySteps
+      .map((step, idx) => ({ idx, step, nextStep: step === -1 ? 0 : step + diceValue }))
+      .filter(item => canTokenMove(item.step, diceValue));
+
+    if (!candidates.length) return -1;
+
+    // Prioritas 1: Memakan pion lawan
+    for (const c of candidates) {
+      if (c.nextStep >= 0 && c.nextStep <= 50) {
+        const gIdx = getGlobalTrackIndex(botPlayer.color, c.nextStep);
+        if (!SAFE_INDICES.includes(gIdx)) {
+          const hitsEnemy = roomData.players.some(other => {
+            if (other.color === botPlayer.color) return false;
+            return (roomData.tokens[other.color] || []).some(oStep => {
+              return oStep >= 0 && oStep <= 50 && getGlobalTrackIndex(other.color, oStep) === gIdx;
+            });
+          });
+          if (hitsEnemy) return c.idx;
+        }
+      }
+    }
+
+    // Prioritas 2: Pion mencapai finis
+    const goalItem = candidates.find(c => c.nextStep === 56);
+    if (goalItem) return goalItem.idx;
+
+    // Prioritas 3: Keluar dari markas saat dadu 6
+    const exitItem = candidates.find(c => c.step === -1 && diceValue === 6);
+    if (exitItem) return exitItem.idx;
+
+    // Prioritas 4: Pion paling depan di lintasan
+    candidates.sort((a, b) => b.nextStep - a.nextStep);
+    return candidates[0].idx;
+  }
+
+  function scheduleBotTurnIfNeeded() {
+    clearTimeout(botTurnTimer);
+    if (!roomData || roomData.status !== 'playing') return;
+    if (roomData.hostId !== myPlayerId) return;
+
+    const activePlayer = roomData.players[roomData.turnIndex];
+    if (!activePlayer || !activePlayer.isBot) return;
+
+    botTurnTimer = setTimeout(async () => {
+      if (!roomData || roomData.status !== 'playing' || isAnimatingHop || isRollingLocal) return;
+      const currentActor = roomData.players[roomData.turnIndex];
+      if (!currentActor || !currentActor.isBot) return;
+
+      if (roomData.turnPhase === 'roll') {
+        await performDiceRollForActor(currentActor);
+      } else if (roomData.turnPhase === 'move' && roomData.diceValue) {
+        const chosenIdx = chooseBestBotToken(currentActor, roomData.diceValue);
+        if (chosenIdx !== -1) {
+          await executeTokenMove(currentActor, chosenIdx);
+        }
+      }
+    }, 650);
   }
 
   // Pulihkan sesi room otomatis jika halaman di-refresh di HP
