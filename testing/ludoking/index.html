@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ludo King Online Real-Time HD</title>
+  <title>Panel Cheat Dadu - Ludo Kids Toybox</title>
   <style>
     :root {
-      --bg-page: #eef2f7;
+      --bg-sky: #e0f2fe;
       --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-soft: #dce3ec;
-      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-clay: inset 0 2px 3px rgba(255,255,255,0.85), 0 6px 14px rgba(15, 23, 42, 0.12);
+      --bg-soft: #f0f9ff;
+      --text-ink: #1e293b;
+      --text-soft: #64748b;
+      --border-toy: #bae6fd;
 
-      --red: #ef4444;
-      --red-mid: #dc2626;
-      --red-dark: #991b1b;
-      --red-light: #fee2e2;
+      --toy-blue: #38bdf8;
+      --toy-blue-deep: #0284c7;
+      --toy-green: #4ade80;
+      --toy-green-deep: #16a34a;
+      --toy-yellow: #facc15;
+      --toy-yellow-deep: #ca8a04;
+      --toy-red: #fb7185;
+      --toy-red-deep: #e11d48;
+      --toy-purple: #c084fc;
+      --toy-purple-deep: #9333ea;
 
-      --green: #22c55e;
-      --green-mid: #16a34a;
-      --green-dark: #14532d;
-      --green-light: #dcfce7;
+      --shadow-toy:
+        0 10px 25px rgba(2, 132, 199, 0.14),
+        0 4px 0 #bae6fd,
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
 
-      --yellow: #facc15;
-      --yellow-mid: #eab308;
-      --yellow-dark: #854d0e;
-      --yellow-light: #fef9c3;
-
-      --blue: #3b82f6;
-      --blue-mid: #2563eb;
-      --blue-dark: #1e3a8a;
-      --blue-light: #dbeafe;
+      --btn-3d:
+        0 4px 0 rgba(15, 23, 42, 0.14),
+        0 8px 16px rgba(15, 23, 42, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -40,742 +40,505 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Fredoka', 'Nunito', 'Segoe UI', Roboto, Arial, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #f8fafc 0%, #e2e8f0 100%);
-      color: var(--text-main);
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, #fef08a 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, #bae6fd 0%, transparent 36%),
+        radial-gradient(circle at 80% 88%, #fbcfe8 0%, transparent 35%),
+        linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      color: var(--text-ink);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
     }
 
-    .container {
+    .toy-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 450px;
       background: var(--bg-card);
-      border-radius: 16px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-soft);
-      padding: 16px;
+      border-radius: 20px;
+      border: 2.5px solid var(--border-toy);
+      box-shadow: var(--shadow-toy);
+      padding: 18px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .header {
+    .toy-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 12px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 2px dashed #e0f2fe;
     }
 
-    .header h1 {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .toy-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 800;
       color: #0f172a;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .icon-toggle-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: #f8fafc;
-      color: #334155;
+    .title-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #fde047, #facc15);
+      border: 2px solid #fef08a;
+      box-shadow: 0 3px 0 #ca8a04;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      color: #713f12;
     }
 
-    .icon-toggle-btn:active {
-      transform: scale(0.95);
-    }
-
-    .status-badge {
+    .status-pill {
       font-size: 11px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 7px;
-      background: #e2e8f0;
-      color: #334155;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #e2e8f0;
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .status-pill.online {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .status-pill.online .status-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .section-box {
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-soft);
+      margin-bottom: 7px;
+    }
+
+    /* Pilihan Room Tersedia */
+    .room-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 2px 2px 6px;
+      margin-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .room-choice-chip {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .room-choice-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--toy-blue);
+      background: #f0f9ff;
+    }
+
+    .room-choice-chip:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .room-choice-chip.active {
+      background: linear-gradient(145deg, #e0f2fe, #bae6fd);
+      border-color: var(--toy-blue-deep);
+      box-shadow: 0 3px 0 var(--toy-blue-deep);
+    }
+
+    .chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .chip-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--toy-blue-deep);
+      border: 1px solid #bae6fd;
+    }
+
+    .chip-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-rooms-box {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .row-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toy-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #f8fafc;
+      color: var(--text-ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .toy-input:focus {
+      border-color: var(--toy-blue-deep);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    }
+
+    .toy-input.code {
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      text-align: center;
+    }
+
+    .toy-btn {
+      padding: 11px 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .toy-btn:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .toy-btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1, 0 8px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-sky:active {
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .btn-soft-red {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #be123c;
+      width: 100%;
+      border: 2px solid #fda4af;
+      box-shadow: 0 3px 0 #fb7185;
+    }
+
+    .btn-soft-red:active {
+      box-shadow: 0 1px 0 #fb7185;
+    }
+
+    /* Area Kontrol Smooth Reveal */
+    .control-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .control-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .control-drawer-inner {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .info-banner {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.85);
+    }
+
+    .info-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .info-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .dice-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dice-pad-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 5px;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #64748b;
+    .dice-pad-btn:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
     }
 
-    .status-badge.online {
-      background: var(--green-light);
-      color: var(--green-dark);
+    .dice-pad-btn:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 #cbd5e1;
     }
 
-    .status-badge.online .status-dot {
-      background: var(--green-mid);
-      box-shadow: 0 0 6px var(--green);
+    .dice-pad-btn.selected {
+      background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%);
+      border-color: #eab308;
+      box-shadow: 0 4px 0 #ca8a04, 0 8px 16px rgba(234, 179, 8, 0.28);
+      transform: translateY(-2px);
     }
 
-    .status-badge.error {
-      background: var(--red-light);
-      color: var(--red-dark);
-    }
-
-    .status-badge.error .status-dot {
-      background: var(--red-mid);
-    }
-
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .input-box {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border-soft);
+    .mini-die-face {
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      border: 2px solid #334155;
       border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      background: #f8fafc;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .input-box:focus {
-      border-color: var(--blue);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-clay);
-      transition: transform 0.1s, opacity 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-      color: #ffffff;
-    }
-
-    .btn-success {
-      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #f1f5f9;
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      box-shadow: none;
-    }
-
-    .divider {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin: 14px 0;
-    }
-
-    .join-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .join-row .input-box {
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .room-code-box {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1.5px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .room-code-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .room-code-value {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 5px;
-      color: var(--blue-dark);
-      margin: 6px 0 8px;
-    }
-
-    .player-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .player-slot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-soft);
-      background: #f8fafc;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .player-slot-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .color-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 1px 3px rgba(0,0,0,0.2);
-    }
-
-    .game-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .turn-banner {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      background: #f1f5f9;
-      border: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
-    }
-
-    /* =======================================================================
-       PAPAN LUDO HD 15x15 DENGAN TEKSTUR REALISTIS
-       ======================================================================= */
-    .board-frame {
-      padding: 6px;
-      background: linear-gradient(145deg, #cbd5e1, #94a3b8);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16), inset 0 1px 2px rgba(255,255,255,0.7);
-    }
-
-    .board-wrapper {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #ffffff;
-      border: 2px solid #1e293b;
-      border-radius: 8px;
-      overflow: visible;
-      display: grid;
-      grid-template-columns: repeat(15, 1fr);
-      grid-template-rows: repeat(15, 1fr);
-      position: relative;
-    }
-
-    .cell {
-      border: 0.5px solid #cbd5e1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-    }
-
-    /* Tekstur Gradien Petak Warna */
-    .bg-red {
-      background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-      border-color: rgba(153, 27, 27, 0.35);
-    }
-    .bg-green {
-      background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
-      border-color: rgba(20, 83, 45, 0.35);
-    }
-    .bg-yellow {
-      background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
-      border-color: rgba(133, 77, 14, 0.35);
-    }
-    .bg-blue {
-      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
-      border-color: rgba(30, 58, 138, 0.35);
-    }
-
-    /* Area Markas 6x6 */
-    .base-red { background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; }
-    .base-green { background: linear-gradient(135deg, #22c55e, #15803d); border: none; }
-    .base-yellow { background: linear-gradient(135deg, #facc15, #ca8a04); border: none; }
-    .base-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: none; }
-
-    .base-inner {
-      background: #ffffff;
-      border: none;
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Lingkaran dudukan pion di dalam markas */
-    .base-slot-ring {
-      width: 72%;
-      height: 72%;
-      border-radius: 50%;
-      border: 2px solid rgba(15, 23, 42, 0.14);
-      background: radial-gradient(circle, #f8fafc 40%, #e2e8f0 100%);
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
-    }
-
-    .safe-star-svg {
-      width: 66%;
-      height: 66%;
-      opacity: 0.42;
-      pointer-events: none;
-    }
-
-    /* Segitiga Tengah 3x3 HD */
-    .center-home {
-      grid-column: 7 / 10;
-      grid-row: 7 / 10;
-      position: relative;
-      border: 1.5px solid #1e293b;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .center-home svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* =======================================================================
-       PION BIDAK 3D HD & ANIMASI LONCAT REALISTIS
-       ======================================================================= */
-    .token-container {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .token {
-      width: 78%;
-      height: 78%;
-      max-width: 22px;
-      max-height: 22px;
-      border-radius: 50%;
-      position: relative;
-      pointer-events: auto;
-      cursor: default;
-      border: 1.8px solid #ffffff;
-      box-shadow:
-        0 4px 6px rgba(0, 0, 0, 0.45),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.35),
-        inset 0 3px 4px rgba(255, 255, 255, 0.75);
-      transition: transform 0.15s ease;
-    }
-
-    /* Kilau kaca pada bagian atas pion 3D */
-    .token::before {
-      content: '';
-      position: absolute;
-      top: 14%;
-      left: 20%;
-      width: 34%;
-      height: 24%;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
-      transform: rotate(-25deg);
-      pointer-events: none;
-    }
-
-    /* Cincin dalam pion bidak */
-    .token::after {
-      content: '';
-      position: absolute;
-      inset: 22%;
-      border-radius: 50%;
-      border: 1.2px solid rgba(255, 255, 255, 0.65);
-      pointer-events: none;
-    }
-
-    .token.multi {
-      width: 46%;
-      height: 46%;
-    }
-
-    .token.red {
-      background: radial-gradient(circle at 35% 30%, #ff7b7b, #dc2626 65%, #7f1d1d 100%);
-    }
-    .token.green {
-      background: radial-gradient(circle at 35% 30%, #86efac, #16a34a 65%, #14532d 100%);
-    }
-    .token.yellow {
-      background: radial-gradient(circle at 35% 30%, #fef08a, #eab308 65%, #713f12 100%);
-    }
-    .token.blue {
-      background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 65%, #1e3a8a 100%);
-    }
-
-    .token.movable {
-      cursor: pointer;
-      z-index: 15;
-      animation: readyBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
-      box-shadow:
-        0 0 0 2.5px #0f172a,
-        0 6px 12px rgba(0, 0, 0, 0.5),
-        inset 0 3px 4px rgba(255, 255, 255, 0.8);
-    }
-
-    @keyframes readyBounce {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-4px) scale(1.18); }
-    }
-
-    /* Animasi Pion Benar-Benar Loncat Antar Petak */
-    .token.hopping {
-      z-index: 50 !important;
-      animation: pawnRealJump 0.24s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
-    }
-
-    @keyframes pawnRealJump {
-      0% {
-        transform: translateY(0) scale(1, 1);
-        box-shadow: 0 3px 5px rgba(0,0,0,0.4);
-      }
-      15% {
-        transform: translateY(2px) scale(1.16, 0.84);
-      }
-      55% {
-        transform: translateY(-18px) scale(1.28, 1.28);
-        box-shadow: 0 20px 14px rgba(0,0,0,0.28);
-      }
-      88% {
-        transform: translateY(1px) scale(1.12, 0.88);
-        box-shadow: 0 3px 5px rgba(0,0,0,0.45);
-      }
-      100% {
-        transform: translateY(0) scale(1, 1);
-        box-shadow: 0 4px 6px rgba(0,0,0,0.45);
-      }
-    }
-
-    /* =======================================================================
-       PANEL KONTROL & DADU 3D HD
-       ======================================================================= */
-    .controls-panel {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f8fafc;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
-    }
-
-    .player-mini-info {
-      font-size: 12px;
-      font-weight: 700;
-      flex: 1;
-    }
-
-    .dice-box {
-      width: 58px;
-      height: 58px;
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
-      border: 2px solid #1e293b;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow:
-        0 6px 14px rgba(15, 23, 42, 0.18),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95),
-        inset 0 -3px 5px rgba(15, 23, 42, 0.12);
-      user-select: none;
-      padding: 7px;
-      transition: transform 0.12s;
-    }
-
-    .dice-box:active:not(.disabled) {
-      transform: scale(0.92);
-    }
-
-    .dice-box.rolling {
-      animation: diceTumble 0.36s ease-in-out infinite;
-    }
-
-    .dice-box.disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    @keyframes diceTumble {
-      0% { transform: rotate(0deg) translateY(0) scale(0.95); }
-      25% { transform: rotate(90deg) translateY(-8px) scale(1.1); }
-      50% { transform: rotate(180deg) translateY(0) scale(0.95); }
-      75% { transform: rotate(270deg) translateY(-8px) scale(1.1); }
-      100% { transform: rotate(360deg) translateY(0) scale(0.95); }
-    }
-
-    /* Grid Mata Dadu 3x3 HD */
-    .dice-face {
-      width: 100%;
-      height: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       place-items: center;
+      padding: 4px;
+      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.12);
     }
 
-    .pip {
-      width: 9px;
-      height: 9px;
+    .mini-pip {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #334155, #0f172a);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 1px 1px rgba(255,255,255,0.8);
+      background: #1e293b;
     }
 
-    .pip.red-pip {
-      background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+    .mini-pip.accent {
+      background: #e11d48;
     }
 
-    .alert-box {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 8px;
+    .dice-pad-label {
       font-size: 12px;
-      font-weight: 600;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .dice-pad-btn.selected .dice-pad-label {
+      color: #854d0e;
+    }
+
+    .toast-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1.5px solid #86efac;
       display: none;
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-banner.error {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <h1>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="4" fill="#eff6ff"/>
-        <circle cx="8.5" cy="8.5" r="1.3" fill="#2563eb"/>
-        <circle cx="15.5" cy="8.5" r="1.3" fill="#2563eb"/>
-        <circle cx="12" cy="12" r="1.3" fill="#dc2626"/>
-        <circle cx="8.5" cy="15.5" r="1.3" fill="#2563eb"/>
-        <circle cx="15.5" cy="15.5" r="1.3" fill="#2563eb"/>
-      </svg>
-      LUDO ONLINE
-    </h1>
-    <div class="header-actions">
-      <button id="soundToggleBtn" class="icon-toggle-btn" title="Suara Aktif">
-        <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+<div class="toy-card">
+  <div class="toy-header">
+    <div class="toy-title">
+      <span class="title-icon-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4"></path>
+          <path d="m16.2 7.8 2.9-2.9"></path>
+          <path d="M18 12h4"></path>
+          <path d="m16.2 16.2 2.9 2.9"></path>
+          <path d="M12 18v4"></path>
+          <path d="m4.9 19.1 2.9-2.9"></path>
+          <path d="M2 12h4"></path>
+          <path d="m4.9 4.9 2.9 2.9"></path>
+          <circle cx="12" cy="12" r="3" fill="#fef08a"></circle>
         </svg>
-        <svg id="soundOffIcon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
+      </span>
+      <span>LUDO TOYBOX CHEAT</span>
+    </div>
+    <span id="connBadge" class="status-pill">
+      <span class="status-dot"></span>
+      <span id="connText">Menghubungkan...</span>
+    </span>
+  </div>
+
+  <!-- DAFTAR ROOM TERSEDIA BERBENTUK PILIHAN -->
+  <div class="section-box">
+    <div class="section-label">
+      <span>ROOM AKTIF TERSEDIA (PILIH LANGSUNG)</span>
+      <span id="roomCountLabel" style="color: var(--toy-blue-deep);">0 Room</span>
+    </div>
+    <div id="roomChoicesContainer" class="room-choices">
+      <div class="empty-rooms-box">Memuat daftar room online...</div>
+    </div>
+
+    <label class="section-label" style="margin-top: 6px;">ATAU KETIK KODE ROOM MANUAL</label>
+    <div class="row-input">
+      <input type="text" id="roomInput" class="toy-input code" placeholder="KODE 6 HURUF" maxlength="6" />
+      <button id="connectRoomBtn" class="toy-btn btn-sky" style="white-space: nowrap;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
         </svg>
+        <span>Pilih</span>
       </button>
-      <span id="connStatus" class="status-badge"><span class="status-dot"></span><span id="connText">Menghubungkan...</span></span>
     </div>
   </div>
 
-  <!-- VIEW 1: LOBBY -->
-  <div id="lobbyView" class="view active">
-    <div class="form-group">
-      <label>NAMA PEMAIN KAMU</label>
-      <input type="text" id="playerNameInput" class="input-box" placeholder="Masukkan nama panggilan..." maxlength="15" />
-    </div>
-
-    <div class="form-group">
-      <label>JUMLAH PEMAIN (ROOM BARU)</label>
-      <select id="maxPlayersSelect" class="input-box">
-        <option value="2">2 Pemain (1 vs 1)</option>
-        <option value="3">3 Pemain</option>
-        <option value="4" selected>4 Pemain</option>
-      </select>
-    </div>
-
-    <button id="createRoomBtn" class="btn btn-primary">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="8" x2="12" y2="16"></line>
-        <line x1="8" y1="12" x2="16" y2="12"></line>
-      </svg>
-      <span>Buat Room Online Baru</span>
-    </button>
-
-    <div class="divider">ATAU GABUNG ROOM TEMAN</div>
-
-    <div class="join-row">
-      <input type="text" id="roomCodeInput" class="input-box" placeholder="KODE 6 HURUF" maxlength="6" />
-      <button id="joinRoomBtn" class="btn btn-success" style="width: 45%;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-          <polyline points="10 17 15 12 10 7"></polyline>
-          <line x1="15" y1="12" x2="3" y2="12"></line>
-        </svg>
-        <span>Gabung</span>
-      </button>
-    </div>
-
-    <div id="lobbyError" class="alert-box"></div>
-  </div>
-
-  <!-- VIEW 2: WAITING ROOM -->
-  <div id="waitingView" class="view">
-    <div class="room-code-box">
-      <span>BAGIKAN KODE INI KE TEMANMU</span>
-      <div id="displayRoomCode" class="room-code-value">------</div>
-      <button id="copyCodeBtn" class="btn btn-outline" style="padding: 7px 12px; font-size: 12px; width: auto;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <span id="copyCodeText">Salin Kode Room</span>
-      </button>
-    </div>
-
-    <div id="playerListContainer" class="player-list"></div>
-
-    <button id="startGameBtn" class="btn btn-success" style="margin-bottom: 8px; display: none;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-      </svg>
-      <span id="startGameText">Mulai Permainan Sekarang</span>
-    </button>
-    <button id="leaveRoomBtn" class="btn btn-outline">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-        <polyline points="16 17 21 12 16 7"></polyline>
-        <line x1="21" y1="12" x2="9" y2="12"></line>
-      </svg>
-      <span>Keluar dari Room</span>
-    </button>
-  </div>
-
-  <!-- VIEW 3: GAME BOARD -->
-  <div id="gameView" class="view">
-    <div class="game-top-bar">
-      <div id="turnBanner" class="turn-banner">Giliran: -</div>
-      <button id="exitGameBtn" class="btn btn-outline" style="width: auto; padding: 8px 11px; font-size: 12px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span>Keluar</span>
-      </button>
-    </div>
-
-    <div class="board-frame">
-      <div id="ludoBoard" class="board-wrapper"></div>
-    </div>
-
-    <div class="controls-panel">
-      <div class="player-mini-info">
-        <div id="myRoleText">Warna Kamu: -</div>
-        <div id="gameInfoText" style="color: var(--text-muted); font-size: 11px; margin-top: 3px;">Menunggu lemparan dadu...</div>
+  <!-- AREA KONTROL CHEAT -->
+  <div id="controlDrawer" class="control-drawer">
+    <div class="control-drawer-inner">
+      <div class="info-banner">
+        <div class="info-line">
+          <span style="color: var(--text-soft); font-weight: 700;">Giliran Aktif:</span>
+          <strong id="currentTurnLabel">-</strong>
+        </div>
+        <div class="info-line">
+          <span style="color: var(--text-soft); font-weight: 700;">Dadu Terkunci:</span>
+          <strong id="activeCheatLabel" style="color: var(--toy-blue-deep);">Acak Normal</strong>
+        </div>
       </div>
-      <div id="diceBtn" class="dice-box disabled"></div>
+
+      <div class="section-box">
+        <label class="section-label">TARGET WARNA PEMAIN</label>
+        <select id="targetColorSelect" class="toy-input">
+          <option value="">Semua Pemain (Siapa Saja yang Lempar)</option>
+          <option value="red">Merah (Red)</option>
+          <option value="green">Hijau (Green)</option>
+          <option value="yellow">Kuning (Yellow)</option>
+          <option value="blue">Biru (Blue)</option>
+        </select>
+      </div>
+
+      <div class="section-box">
+        <label class="section-label">ATUR ANGKA DADU BERIKUTNYA</label>
+        <div class="dice-pad" id="diceGrid"></div>
+      </div>
+
+      <button id="resetCheatBtn" class="toy-btn btn-soft-red">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>Kembali ke Dadu Acak Normal</span>
+      </button>
     </div>
   </div>
+
+  <div id="toastMsg" class="toast-banner"></div>
 </div>
 
-<!-- Firebase SDK v13.4.0 Modular (Realtime Database) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
   import {
-    getDatabase, ref, set, get, update, onValue, off
+    getDatabase, ref, get, update, onValue, off
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -790,262 +553,24 @@
   };
 
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
   const rtdb = getDatabase(app);
 
-  // =========================================================================
-  // SOUND ENGINE (WEB AUDIO API - SUARA LONCAT, DADU, MAKAN LAWAN, MENANG)
-  // =========================================================================
-  let soundEnabled = localStorage.getItem('ludo_sound') !== 'off';
-  let audioCtx = null;
-
-  function ensureAudio() {
-    if (!soundEnabled) return null;
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) audioCtx = new AudioContext();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  // Suara pion melompat per langkah
-  function playHopSound(stepPitch = 0) {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    const baseFreq = 320 + (stepPitch * 35);
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(baseFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.09);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.85, now + 0.16);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.18);
-  }
-
-  // Suara kocokan dadu realistis (beberapa ketukan kayu berurutan)
-  function playDiceRollSound() {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const clicks = [0, 0.07, 0.14, 0.22, 0.31, 0.41];
-    clicks.forEach((offset, idx) => {
-      const now = ctx.currentTime + offset;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'triangle';
-      const freq = 180 + ((idx * 53) % 140);
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
-
-      gain.gain.setValueAtTime(0.25, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.055);
-    });
-  }
-
-  // Suara memakan pion lawan
-  function playCaptureSound() {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(480, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
-
-    gain.gain.setValueAtTime(0.22, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.31);
-  }
-
-  // Suara masuk finis / menang
-  function playFanfareSound() {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const notes = [523.25, 659.25, 783.99, 1046.50];
-    notes.forEach((freq, i) => {
-      const now = ctx.currentTime + i * 0.09;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.26);
-    });
-  }
-
-  const soundToggleBtn = document.getElementById('soundToggleBtn');
-  const soundOnIcon = document.getElementById('soundOnIcon');
-  const soundOffIcon = document.getElementById('soundOffIcon');
-
-  function updateSoundIcon() {
-    soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
-    soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
-  }
-  updateSoundIcon();
-
-  soundToggleBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem('ludo_sound', soundEnabled ? 'on' : 'off');
-    updateSoundIcon();
-    if (soundEnabled) playHopSound(2);
-  });
-
-  // =========================================================================
-  // STATUS KONEKSI FIREBASE REALTIME DATABASE
-  // =========================================================================
-  const connStatus = document.getElementById('connStatus');
+  const connBadge = document.getElementById('connBadge');
   const connText = document.getElementById('connText');
+  const roomCountLabel = document.getElementById('roomCountLabel');
+  const roomChoicesContainer = document.getElementById('roomChoicesContainer');
+  const roomInput = document.getElementById('roomInput');
+  const connectRoomBtn = document.getElementById('connectRoomBtn');
+  const controlDrawer = document.getElementById('controlDrawer');
+  const currentTurnLabel = document.getElementById('currentTurnLabel');
+  const activeCheatLabel = document.getElementById('activeCheatLabel');
+  const targetColorSelect = document.getElementById('targetColorSelect');
+  const diceGrid = document.getElementById('diceGrid');
+  const resetCheatBtn = document.getElementById('resetCheatBtn');
+  const toastMsg = document.getElementById('toastMsg');
 
-  const connectedRef = ref(rtdb, ".info/connected");
-  onValue(connectedRef, (snap) => {
-    if (snap.val() === true) {
-      if (!currentRoomCode) {
-        connText.textContent = "Server Online";
-      }
-      connStatus.className = "status-badge online";
-    } else {
-      connText.textContent = "Offline / Reconnecting...";
-      connStatus.className = "status-badge error";
-    }
-  });
-
-  // =========================================================================
-  // KOORDINAT PAPAN LUDO 15x15 (BARIS 0-14, KOLOM 0-14)
-  // =========================================================================
-  const COLORS = ['red', 'green', 'yellow', 'blue'];
   const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
-
-  const MAIN_TRACK = [
-    [6,1],[6,2],[6,3],[6,4],[6,5],
-    [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
-    [0,7],[0,8],
-    [1,8],[2,8],[3,8],[4,8],[5,8],
-    [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
-    [7,14],[8,14],
-    [8,13],[8,12],[8,11],[8,10],[8,9],
-    [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
-    [14,7],[14,6],
-    [13,6],[12,6],[11,6],[10,6],[9,6],
-    [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
-    [7,0],[6,0]
-  ];
-
-  const HOME_STREAK = {
-    red:    [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
-    green:  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
-    yellow: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
-    blue:   [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
-  };
-
-  const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
-  const SAFE_INDICES = [0, 8, 13, 21, 26, 34, 39, 47];
-
-  const BASE_COORDS = {
-    red:    [[2,2],[2,3],[3,2],[3,3]],
-    green:  [[2,11],[2,12],[3,11],[3,12]],
-    yellow: [[11,11],[11,12],[12,11],[12,12]],
-    blue:   [[11,2],[11,3],[12,2],[12,3]]
-  };
-
-  // =========================================================================
-  // STATE LOKAL & SESI PEMAIN (localStorage)
-  // =========================================================================
-  let myPlayerId = localStorage.getItem('ludo_player_id');
-  if (!myPlayerId) {
-    myPlayerId = 'plr_' + Math.random().toString(36).substring(2, 10);
-    localStorage.setItem('ludo_player_id', myPlayerId);
-  }
-
-  let currentRoomCode = localStorage.getItem('ludo_room_code') || null;
-  let roomData = null;
-  let activeRoomRef = null;
-  let isRollingLocal = false;
-  let isAnimatingHop = false;
-  let renderedTokensSnapshot = null;
-
-  // =========================================================================
-  // DOM ELEMENTS
-  // =========================================================================
-  const lobbyView = document.getElementById('lobbyView');
-  const waitingView = document.getElementById('waitingView');
-  const gameView = document.getElementById('gameView');
-
-  const playerNameInput = document.getElementById('playerNameInput');
-  const maxPlayersSelect = document.getElementById('maxPlayersSelect');
-  const createRoomBtn = document.getElementById('createRoomBtn');
-  const roomCodeInput = document.getElementById('roomCodeInput');
-  const joinRoomBtn = document.getElementById('joinRoomBtn');
-  const lobbyError = document.getElementById('lobbyError');
-
-  const displayRoomCode = document.getElementById('displayRoomCode');
-  const copyCodeBtn = document.getElementById('copyCodeBtn');
-  const copyCodeText = document.getElementById('copyCodeText');
-  const playerListContainer = document.getElementById('playerListContainer');
-  const startGameBtn = document.getElementById('startGameBtn');
-  const startGameText = document.getElementById('startGameText');
-  const leaveRoomBtn = document.getElementById('leaveRoomBtn');
-
-  const turnBanner = document.getElementById('turnBanner');
-  const exitGameBtn = document.getElementById('exitGameBtn');
-  const ludoBoard = document.getElementById('ludoBoard');
-  const myRoleText = document.getElementById('myRoleText');
-  const gameInfoText = document.getElementById('gameInfoText');
-  const diceBtn = document.getElementById('diceBtn');
-
-  playerNameInput.value = localStorage.getItem('ludo_player_name') || '';
-
-  function showError(msg) {
-    lobbyError.textContent = msg;
-    lobbyError.style.display = 'block';
-    setTimeout(() => { lobbyError.style.display = 'none'; }, 6000);
-  }
-
-  function switchView(viewName) {
-    [lobbyView, waitingView, gameView].forEach(v => v.classList.remove('active'));
-    if (viewName === 'lobby') lobbyView.classList.add('active');
-    if (viewName === 'waiting') waitingView.classList.add('active');
-    if (viewName === 'game') gameView.classList.add('active');
-  }
-
-  function generateRoomCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = '';
-    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-    return code;
-  }
-
-  // =========================================================================
-  // RENDER DADU 3D HD (MATA DADU / PIPS SVG & CSS)
-  // =========================================================================
-  const DICE_PIP_MAP = {
+  const PIP_LAYOUT = {
     1: [4],
     2: [2, 6],
     3: [2, 4, 6],
@@ -1054,706 +579,195 @@
     6: [0, 2, 3, 5, 6, 8]
   };
 
-  function renderDiceFace(val) {
-    if (!val || val < 1 || val > 6) {
-      diceBtn.innerHTML = `
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="4" fill="#ffffff"/>
-          <circle cx="8.5" cy="8.5" r="1.4" fill="#0f172a"/>
-          <circle cx="15.5" cy="8.5" r="1.4" fill="#0f172a"/>
-          <circle cx="12" cy="12" r="1.5" fill="#dc2626"/>
-          <circle cx="8.5" cy="15.5" r="1.4" fill="#0f172a"/>
-          <circle cx="15.5" cy="15.5" r="1.4" fill="#0f172a"/>
-        </svg>
-      `;
-      return;
-    }
+  let activeRoomRef = null;
+  let connectedCode = null;
+  let availableRoomsCache = [];
 
-    const activePips = DICE_PIP_MAP[val];
-    let html = '<div class="dice-face">';
+  // Bangun tombol dadu berkarakter mainan anak-anak
+  for (let val = 1; val <= 6; val++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dice-pad-btn';
+    btn.dataset.val = val;
+
+    let pipsHtml = '<div class="mini-die-face">';
     for (let i = 0; i < 9; i++) {
-      if (activePips.includes(i)) {
-        const isRed = (val === 1 || val === 4);
-        html += `<span class="pip ${isRed ? 'red-pip' : ''}"></span>`;
+      if (PIP_LAYOUT[val].includes(i)) {
+        const isAccent = (val === 1 || val === 6);
+        pipsHtml += `<span class="mini-pip ${isAccent ? 'accent' : ''}"></span>`;
       } else {
-        html += '<span></span>';
+        pipsHtml += '<span></span>';
       }
     }
-    html += '</div>';
-    diceBtn.innerHTML = html;
+    pipsHtml += '</div>';
+
+    btn.innerHTML = `${pipsHtml}<span class="dice-pad-label">Angka ${val}</span>`;
+    btn.addEventListener('click', () => handleSetForcedDice(val));
+    diceGrid.appendChild(btn);
   }
 
-  renderDiceFace(null);
-
-  // =========================================================================
-  // RENDER PAPAN HD STATIS 15x15
-  // =========================================================================
-  const cellElements = {};
-  const allBaseSlots = [
-    ...BASE_COORDS.red,
-    ...BASE_COORDS.green,
-    ...BASE_COORDS.yellow,
-    ...BASE_COORDS.blue
-  ].map(([r, c]) => `${r},${c}`);
-
-  function buildBoardGrid() {
-    ludoBoard.innerHTML = '';
-    for (let r = 0; r < 15; r++) {
-      for (let c = 0; c < 15; c++) {
-        if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
-          if (r === 6 && c === 6) {
-            const center = document.createElement('div');
-            center.className = 'center-home';
-            center.innerHTML = `
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                <polygon points="0,0 50,50 0,100" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/>
-                <polygon points="0,0 100,0 50,50" fill="#22c55e" stroke="#1e293b" stroke-width="1.5"/>
-                <polygon points="100,0 100,100 50,50" fill="#eab308" stroke="#1e293b" stroke-width="1.5"/>
-                <polygon points="0,100 100,100 50,50" fill="#3b82f6" stroke="#1e293b" stroke-width="1.5"/>
-                <circle cx="50" cy="50" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-                <polygon points="50,40 53,47 60,47 54,51 56,58 50,54 44,58 46,51 40,47 47,47" fill="#eab308"/>
-              </svg>
-            `;
-            ludoBoard.appendChild(center);
-          }
-          continue;
-        }
-
-        const cell = document.createElement('div');
-        cell.className = 'cell';
-        cell.dataset.r = r;
-        cell.dataset.c = c;
-
-        if (r < 6 && c < 6) {
-          cell.classList.add('base-red');
-          if (r >= 1 && r <= 4 && c >= 1 && c <= 4) cell.classList.add('base-inner');
-        } else if (r < 6 && c > 8) {
-          cell.classList.add('base-green');
-          if (r >= 1 && r <= 4 && c >= 10 && c <= 13) cell.classList.add('base-inner');
-        } else if (r > 8 && c > 8) {
-          cell.classList.add('base-yellow');
-          if (r >= 10 && r <= 13 && c >= 10 && c <= 13) cell.classList.add('base-inner');
-        } else if (r > 8 && c < 6) {
-          cell.classList.add('base-blue');
-          if (r >= 10 && r <= 13 && c >= 1 && c <= 4) cell.classList.add('base-inner');
-        }
-
-        // Lingkaran dudukan pion di dalam markas
-        if (allBaseSlots.includes(`${r},${c}`)) {
-          const ring = document.createElement('div');
-          ring.className = 'base-slot-ring';
-          cell.appendChild(ring);
-        }
-
-        if (r === 7 && c >= 1 && c <= 5) cell.classList.add('bg-red');
-        if (r === 6 && c === 1) cell.classList.add('bg-red');
-
-        if (c === 7 && r >= 1 && r <= 5) cell.classList.add('bg-green');
-        if (r === 1 && c === 8) cell.classList.add('bg-green');
-
-        if (r === 7 && c >= 9 && c <= 13) cell.classList.add('bg-yellow');
-        if (r === 8 && c === 13) cell.classList.add('bg-yellow');
-
-        if (c === 7 && r >= 9 && r <= 13) cell.classList.add('bg-blue');
-        if (r === 13 && c === 6) cell.classList.add('bg-blue');
-
-        // Ikon SVG Bintang pada petak aman
-        SAFE_INDICES.forEach(idx => {
-          const [sr, sc] = MAIN_TRACK[idx];
-          if (sr === r && sc === c) {
-            cell.innerHTML += `
-              <svg class="safe-star-svg" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            `;
-          }
-        });
-
-        const tokenLayer = document.createElement('div');
-        tokenLayer.className = 'token-container';
-        cell.appendChild(tokenLayer);
-
-        ludoBoard.appendChild(cell);
-        cellElements[`${r},${c}`] = tokenLayer;
-      }
-    }
-  }
-
-  buildBoardGrid();
-
-  // =========================================================================
-  // LOGIKA PERGERAKAN & ATURAN LUDO
-  // =========================================================================
-  function getCoordForToken(color, tokenIdx, step) {
-    if (step === -1) return BASE_COORDS[color][tokenIdx];
-    if (step >= 0 && step <= 50) {
-      const trackIdx = (START_OFFSET[color] + step) % 52;
-      return MAIN_TRACK[trackIdx];
-    }
-    if (step >= 51 && step <= 56) {
-      return HOME_STREAK[color][step - 51];
-    }
-    return [7, 7];
-  }
-
-  function getGlobalTrackIndex(color, step) {
-    if (step < 0 || step > 50) return -1;
-    return (START_OFFSET[color] + step) % 52;
-  }
-
-  function canTokenMove(step, diceValue) {
-    if (step === 56) return false;
-    if (step === -1) return diceValue === 6;
-    return (step + diceValue) <= 56;
-  }
-
-  // =========================================================================
-  // REALTIME DATABASE SYNC (BUAT / GABUNG / LISTENER)
-  // =========================================================================
-  createRoomBtn.addEventListener('click', async () => {
-    ensureAudio();
-    const name = playerNameInput.value.trim();
-    if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
-
-    localStorage.setItem('ludo_player_name', name);
-    createRoomBtn.disabled = true;
-
-    try {
-      const code = generateRoomCode();
-      const maxPlayers = parseInt(maxPlayersSelect.value, 10);
-
-      const initialRoom = {
-        code,
-        hostId: myPlayerId,
-        maxPlayers,
-        status: 'waiting',
-        players: [
-          { id: myPlayerId, name, color: 'red' }
-        ],
-        tokens: {
-          red: [-1, -1, -1, -1],
-          green: [-1, -1, -1, -1],
-          yellow: [-1, -1, -1, -1],
-          blue: [-1, -1, -1, -1]
-        },
-        turnIndex: 0,
-        diceValue: null,
-        forcedDice: null,
-        turnPhase: 'roll',
-        consecutiveSixes: 0,
-        winner: null,
-        lastMessage: `${name} membuat room.`,
-        updatedAt: Date.now()
-      };
-
-      await set(ref(rtdb, `ludo_rooms/${code}`), initialRoom);
-      subscribeToRoom(code);
-    } catch (err) {
-      console.error(err);
-      showError("Gagal menulis ke Realtime Database. Pastikan Rules sudah diatur ke .read: true dan .write: true.");
-    } finally {
-      createRoomBtn.disabled = false;
+  onValue(ref(rtdb, ".info/connected"), (snap) => {
+    if (snap.val() === true) {
+      connText.textContent = connectedCode ? `Room ${connectedCode}` : "Server Online";
+      connBadge.className = "status-pill online";
+    } else {
+      connText.textContent = "Terputus";
+      connBadge.className = "status-pill";
     }
   });
 
-  joinRoomBtn.addEventListener('click', async () => {
-    ensureAudio();
-    const name = playerNameInput.value.trim();
-    const code = roomCodeInput.value.trim().toUpperCase();
+  function showToast(text, isError = false) {
+    toastMsg.textContent = text;
+    toastMsg.className = isError ? 'toast-banner error' : 'toast-banner';
+    toastMsg.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { toastMsg.style.display = 'none'; }, 3200);
+  }
 
-    if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
-    if (code.length < 6) return showError("Masukkan 6 karakter kode room.");
+  // Dengarkan semua room aktif secara real-time untuk ditampilkan sebagai pilihan
+  onValue(ref(rtdb, 'ludo_rooms'), (snap) => {
+    const rawRooms = snap.val();
+    if (!rawRooms) {
+      availableRoomsCache = [];
+      renderRoomChoices([]);
+      return;
+    }
 
-    localStorage.setItem('ludo_player_name', name);
-    joinRoomBtn.disabled = true;
+    const now = Date.now();
+    const list = Object.values(rawRooms)
+      .filter(r => r && r.code && r.status !== 'finished' && (!r.updatedAt || (now - r.updatedAt) < 1000 * 60 * 60 * 12))
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
+    availableRoomsCache = list;
+    renderRoomChoices(list);
+  });
+
+  function renderRoomChoices(rooms) {
+    roomCountLabel.textContent = `${rooms.length} Room`;
+    roomChoicesContainer.innerHTML = '';
+
+    if (!rooms.length) {
+      roomChoicesContainer.innerHTML = `<div class="empty-rooms-box">Belum ada room aktif. Buat room di game utama atau ketik kode di bawah.</div>`;
+      return;
+    }
+
+    rooms.forEach(room => {
+      const players = room.players ? Object.values(room.players) : [];
+      const hostName = players[0]?.name || 'Pemain';
+      const stateLabel = room.status === 'waiting' ? 'Menunggu' : 'Main';
+      const isSelected = connectedCode === room.code;
+
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `room-choice-chip ${isSelected ? 'active' : ''}`;
+      chip.innerHTML = `
+        <div class="chip-top">
+          <span>${room.code}</span>
+          <span class="chip-tag">${stateLabel}</span>
+        </div>
+        <div class="chip-sub">${hostName} • ${players.length}/${room.maxPlayers || 4} org</div>
+      `;
+
+      chip.addEventListener('click', () => {
+        roomInput.value = room.code;
+        connectToRoom(room.code);
+      });
+
+      roomChoicesContainer.appendChild(chip);
+    });
+  }
+
+  const savedCode = localStorage.getItem('ludo_room_code');
+  if (savedCode) {
+    roomInput.value = savedCode;
+    connectToRoom(savedCode);
+  }
+
+  connectRoomBtn.addEventListener('click', () => {
+    const code = roomInput.value.trim().toUpperCase();
+    if (code.length < 6) return showToast("Masukkan 6 karakter kode room!", true);
+    connectToRoom(code);
+  });
+
+  async function connectToRoom(code) {
     try {
       const roomRef = ref(rtdb, `ludo_rooms/${code}`);
       const snap = await get(roomRef);
-
       if (!snap.exists()) {
-        showError("Room tidak ditemukan. Periksa kembali kode room.");
+        showToast("Room tidak ditemukan!", true);
+        controlDrawer.classList.remove('open');
         return;
       }
 
-      const data = snap.val();
-      const playersList = data.players ? Object.values(data.players) : [];
-      const existingPlayer = playersList.find(p => p.id === myPlayerId);
+      if (activeRoomRef) off(activeRoomRef);
+      activeRoomRef = roomRef;
+      connectedCode = code;
+      connText.textContent = `Room ${code}`;
+      controlDrawer.classList.add('open');
+      renderRoomChoices(availableRoomsCache);
 
-      if (!existingPlayer) {
-        if (data.status !== 'waiting') {
-          showError("Permainan di room ini sudah dimulai.");
+      onValue(activeRoomRef, (snapshot) => {
+        if (!snapshot.exists()) {
+          controlDrawer.classList.remove('open');
+          connectedCode = null;
+          renderRoomChoices(availableRoomsCache);
+          showToast("Room sudah ditutup.", true);
           return;
         }
-        if (playersList.length >= data.maxPlayers) {
-          showError("Room sudah penuh.");
-          return;
+
+        const data = snapshot.val();
+        const players = data.players ? Object.values(data.players) : [];
+        const activePlayer = players[data.turnIndex || 0];
+
+        currentTurnLabel.textContent = activePlayer
+          ? `${activePlayer.name} (${COLOR_LABELS[activePlayer.color]})`
+          : '-';
+
+        document.querySelectorAll('.dice-pad-btn').forEach(b => b.classList.remove('selected'));
+
+        if (data.forcedDice && data.forcedDice.value) {
+          const targetText = data.forcedDice.targetColor
+            ? `Khusus ${COLOR_LABELS[data.forcedDice.targetColor]}`
+            : 'Semua Pemain';
+          activeCheatLabel.textContent = `Angka ${data.forcedDice.value} (${targetText})`;
+          activeCheatLabel.style.color = '#16a34a';
+
+          const activeBtn = document.querySelector(`.dice-pad-btn[data-val="${data.forcedDice.value}"]`);
+          if (activeBtn) activeBtn.classList.add('selected');
+        } else {
+          activeCheatLabel.textContent = "Acak Normal";
+          activeCheatLabel.style.color = '#0284c7';
         }
+      });
 
-        const usedColors = playersList.map(p => p.color);
-        const availableColor = COLORS.find(c => !usedColors.includes(c));
-
-        const updatedPlayers = [
-          ...playersList,
-          { id: myPlayerId, name, color: availableColor }
-        ];
-
-        await update(roomRef, {
-          players: updatedPlayers,
-          lastMessage: `${name} bergabung ke room.`,
-          updatedAt: Date.now()
-        });
-      }
-
-      subscribeToRoom(code);
+      showToast(`Terhubung ke room ${code}`);
     } catch (err) {
       console.error(err);
-      showError("Gagal bergabung ke room. Cek koneksi internet & Rules Realtime Database.");
-    } finally {
-      joinRoomBtn.disabled = false;
+      showToast("Gagal terhubung ke database.", true);
     }
+  }
+
+  async function handleSetForcedDice(val) {
+    if (!connectedCode) return showToast("Pilih room terlebih dahulu!", true);
+    const targetColor = targetColorSelect.value || null;
+
+    await update(ref(rtdb, `ludo_rooms/${connectedCode}`), {
+      forcedDice: {
+        value: val,
+        targetColor: targetColor
+      }
+    });
+
+    showToast(`Dadu berikutnya diatur ke angka ${val}!`);
+  }
+
+  resetCheatBtn.addEventListener('click', async () => {
+    if (!connectedCode) return;
+    await update(ref(rtdb, `ludo_rooms/${connectedCode}`), {
+      forcedDice: null
+    });
+    showToast("Dadu dikembalikan ke mode acak normal.");
   });
-
-  function subscribeToRoom(code) {
-    if (activeRoomRef) off(activeRoomRef);
-    currentRoomCode = code;
-    renderedTokensSnapshot = null;
-    localStorage.setItem('ludo_room_code', code);
-
-    activeRoomRef = ref(rtdb, `ludo_rooms/${code}`);
-    onValue(activeRoomRef, (snap) => {
-      if (!snap.exists()) {
-        leaveRoomLocally();
-        showError("Room telah ditutup.");
-        return;
-      }
-
-      const rawData = snap.val();
-      rawData.players = rawData.players ? Object.values(rawData.players) : [];
-      roomData = rawData;
-
-      connText.textContent = `Online • ${code}`;
-      connStatus.className = "status-badge online";
-
-      if (roomData.status === 'waiting') {
-        renderWaitingRoom();
-      } else {
-        handleGameStateUpdate();
-      }
-    }, (err) => {
-      console.error("RTDB error:", err);
-      connText.textContent = "Akses Ditolak (Cek Rules)";
-      connStatus.className = "status-badge error";
-    });
-  }
-
-  function leaveRoomLocally() {
-    if (activeRoomRef) off(activeRoomRef);
-    activeRoomRef = null;
-    currentRoomCode = null;
-    roomData = null;
-    renderedTokensSnapshot = null;
-    localStorage.removeItem('ludo_room_code');
-    connText.textContent = "Server Online";
-    switchView('lobby');
-  }
-
-  leaveRoomBtn.addEventListener('click', leaveRoomLocally);
-  exitGameBtn.addEventListener('click', leaveRoomLocally);
-
-  copyCodeBtn.addEventListener('click', () => {
-    if (!currentRoomCode) return;
-    navigator.clipboard?.writeText(currentRoomCode);
-    copyCodeText.textContent = "Kode Tersalin!";
-    setTimeout(() => { copyCodeText.textContent = "Salin Kode Room"; }, 2000);
-  });
-
-  // =========================================================================
-  // RENDER WAITING ROOM
-  // =========================================================================
-  function renderWaitingRoom() {
-    switchView('waiting');
-    displayRoomCode.textContent = roomData.code;
-
-    playerListContainer.innerHTML = '';
-    for (let i = 0; i < roomData.maxPlayers; i++) {
-      const p = roomData.players[i];
-      const slot = document.createElement('div');
-      slot.className = 'player-slot';
-
-      if (p) {
-        const isMe = p.id === myPlayerId ? ' (Kamu)' : '';
-        const hostSvg = p.id === roomData.hostId
-          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="#eab308" stroke="#a16207" stroke-width="1.8" stroke-linejoin="round"><polygon points="2 4 5 16 19 16 22 4 16 10 12 4 8 10 2 4"></polygon><line x1="5" y1="20" x2="19" y2="20"></line></svg>`
-          : '';
-        slot.innerHTML = `
-          <div class="player-slot-left">
-            <span class="color-dot" style="background: var(--${p.color})"></span>
-            <span>${p.name}${isMe}</span>
-            ${hostSvg}
-          </div>
-          <span style="color: var(--${p.color}-dark); font-size: 12px;">${COLOR_LABELS[p.color]}</span>
-        `;
-      } else {
-        slot.innerHTML = `
-          <div style="color: var(--text-muted); font-weight: 500;">Menunggu pemain ${i + 1}...</div>
-          <span style="font-size: 11px; color: var(--text-muted);">Kosong</span>
-        `;
-      }
-      playerListContainer.appendChild(slot);
-    }
-
-    if (roomData.hostId === myPlayerId) {
-      startGameBtn.style.display = 'inline-flex';
-      startGameBtn.disabled = roomData.players.length < 2;
-      startGameText.textContent = roomData.players.length < 2
-        ? "Menunggu minimal 2 pemain..."
-        : `Mulai Permainan (${roomData.players.length} Pemain)`;
-    } else {
-      startGameBtn.style.display = 'none';
-    }
-  }
-
-  startGameBtn.addEventListener('click', async () => {
-    ensureAudio();
-    if (!roomData || roomData.hostId !== myPlayerId) return;
-    await update(ref(rtdb, `ludo_rooms/${roomData.code}`), {
-      status: 'playing',
-      turnIndex: 0,
-      turnPhase: 'roll',
-      diceValue: null,
-      lastMessage: `Permainan dimulai! Giliran ${roomData.players[0].name}.`,
-      updatedAt: Date.now()
-    });
-  });
-
-  // =========================================================================
-  // DETEKSI PERGERAKAN PION & ANIMASI LONCAT PETAK-PER-PETAK
-  // =========================================================================
-  async function handleGameStateUpdate() {
-    switchView('game');
-
-    if (!renderedTokensSnapshot) {
-      renderedTokensSnapshot = JSON.parse(JSON.stringify(roomData.tokens));
-      renderGameBoard(renderedTokensSnapshot, null);
-      return;
-    }
-
-    // Cari apakah ada pion yang maju langkahnya dibandingkan snapshot terakhir
-    let movedInfo = null;
-    let someoneCaptured = false;
-
-    for (const color of COLORS) {
-      const oldSteps = renderedTokensSnapshot[color] || [-1, -1, -1, -1];
-      const newSteps = roomData.tokens[color] || [-1, -1, -1, -1];
-
-      for (let idx = 0; idx < 4; idx++) {
-        if (newSteps[idx] > oldSteps[idx]) {
-          movedInfo = {
-            color,
-            tokenIdx: idx,
-            fromStep: oldSteps[idx],
-            toStep: newSteps[idx]
-          };
-        } else if (newSteps[idx] === -1 && oldSteps[idx] >= 0) {
-          someoneCaptured = true;
-        }
-      }
-    }
-
-    if (movedInfo && !isAnimatingHop) {
-      isAnimatingHop = true;
-      const workingTokens = JSON.parse(JSON.stringify(renderedTokensSnapshot));
-      const startHop = movedInfo.fromStep === -1 ? 0 : movedInfo.fromStep + 1;
-      let hopCount = 0;
-
-      for (let s = startHop; s <= movedInfo.toStep; s++) {
-        workingTokens[movedInfo.color][movedInfo.tokenIdx] = s;
-        renderGameBoard(workingTokens, {
-          color: movedInfo.color,
-          tokenIdx: movedInfo.tokenIdx
-        });
-        playHopSound(hopCount);
-        hopCount++;
-        await new Promise(resolve => setTimeout(resolve, 210));
-      }
-
-      if (someoneCaptured) {
-        playCaptureSound();
-      } else if (movedInfo.toStep === 56) {
-        playFanfareSound();
-      }
-
-      isAnimatingHop = false;
-    }
-
-    renderedTokensSnapshot = JSON.parse(JSON.stringify(roomData.tokens));
-    renderGameBoard(renderedTokensSnapshot, null);
-  }
-
-  // =========================================================================
-  // RENDER PAPAN GAME & KONTROL INTERAKSI
-  // =========================================================================
-  function renderGameBoard(tokensToDraw, hoppingToken) {
-    const me = roomData.players.find(p => p.id === myPlayerId);
-    const activePlayer = roomData.players[roomData.turnIndex];
-    const isMyTurn = me && activePlayer && me.id === activePlayer.id && roomData.status === 'playing' && !isAnimatingHop;
-
-    myRoleText.innerHTML = me
-      ? `Warna Kamu: <span style="color: var(--${me.color}-dark); font-weight: 900;">${COLOR_LABELS[me.color]}</span>`
-      : 'Mode Penonton';
-
-    if (roomData.status === 'finished' && roomData.winner) {
-      turnBanner.style.background = `var(--${roomData.winner.color}-light)`;
-      turnBanner.style.color = `var(--${roomData.winner.color}-dark)`;
-      turnBanner.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-          <path d="M4 22h16"></path>
-          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-        </svg>
-        <span>PEMENANG: ${roomData.winner.name.toUpperCase()}</span>
-      `;
-    } else if (activePlayer) {
-      turnBanner.style.background = `var(--${activePlayer.color}-light)`;
-      turnBanner.style.color = `var(--${activePlayer.color}-dark)`;
-      turnBanner.innerHTML = isMyTurn
-        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-           <span>GILIRAN KAMU (${COLOR_LABELS[activePlayer.color]})</span>`
-        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-           <span>Giliran ${activePlayer.name} (${COLOR_LABELS[activePlayer.color]})</span>`;
-    }
-
-    gameInfoText.textContent = roomData.lastMessage || '';
-
-    if (!isRollingLocal) {
-      diceBtn.classList.remove('rolling');
-      renderDiceFace(roomData.diceValue);
-    }
-
-    if (isMyTurn && roomData.turnPhase === 'roll') {
-      diceBtn.classList.remove('disabled');
-    } else {
-      diceBtn.classList.add('disabled');
-    }
-
-    Object.values(cellElements).forEach(container => {
-      container.innerHTML = '';
-    });
-
-    const cellOccupancy = {};
-
-    roomData.players.forEach(player => {
-      const color = player.color;
-      const steps = tokensToDraw[color] || [-1, -1, -1, -1];
-
-      steps.forEach((step, tokenIdx) => {
-        if (step === 56) return;
-        const [r, c] = getCoordForToken(color, tokenIdx, step);
-        const key = `${r},${c}`;
-        if (!cellOccupancy[key]) cellOccupancy[key] = [];
-        cellOccupancy[key].push({ color, tokenIdx, step });
-      });
-    });
-
-    Object.entries(cellOccupancy).forEach(([key, list]) => {
-      const container = cellElements[key];
-      if (!container) return;
-
-      list.forEach(item => {
-        const tokenEl = document.createElement('div');
-        tokenEl.className = `token ${item.color}` + (list.length > 1 ? ' multi' : '');
-
-        if (hoppingToken && hoppingToken.color === item.color && hoppingToken.tokenIdx === item.tokenIdx) {
-          tokenEl.classList.add('hopping');
-        }
-
-        const canClick = isMyTurn
-          && roomData.turnPhase === 'move'
-          && item.color === me.color
-          && canTokenMove(item.step, roomData.diceValue);
-
-        if (canClick) {
-          tokenEl.classList.add('movable');
-          tokenEl.addEventListener('click', () => handleMoveToken(item.tokenIdx));
-        }
-
-        container.appendChild(tokenEl);
-      });
-    });
-  }
-
-  // =========================================================================
-  // AKSI LEMPAR DADU (DENGAN SUARA KOCOKAN DADU & CHEAT TESTING)
-  // =========================================================================
-  diceBtn.addEventListener('click', async () => {
-    ensureAudio();
-    if (!roomData || roomData.status !== 'playing' || isAnimatingHop) return;
-    const me = roomData.players.find(p => p.id === myPlayerId);
-    const activePlayer = roomData.players[roomData.turnIndex];
-
-    if (!me || !activePlayer || me.id !== activePlayer.id) return;
-    if (roomData.turnPhase !== 'roll' || isRollingLocal) return;
-
-    isRollingLocal = true;
-    diceBtn.classList.add('rolling');
-    playDiceRollSound();
-
-    // Animasi acak tampilan mata dadu selama bergulir
-    const rollInterval = setInterval(() => {
-      renderDiceFace(Math.floor(Math.random() * 6) + 1);
-    }, 80);
-
-    let rolled = Math.floor(Math.random() * 6) + 1;
-    let usedCheat = false;
-    if (roomData.forcedDice && typeof roomData.forcedDice === 'object') {
-      if (roomData.forcedDice.value >= 1 && roomData.forcedDice.value <= 6) {
-        if (!roomData.forcedDice.targetColor || roomData.forcedDice.targetColor === me.color) {
-          rolled = roomData.forcedDice.value;
-          usedCheat = true;
-        }
-      }
-    }
-
-    setTimeout(async () => {
-      clearInterval(rollInterval);
-      isRollingLocal = false;
-      diceBtn.classList.remove('rolling');
-      renderDiceFace(rolled);
-
-      const newSixes = rolled === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
-      const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
-      const clearCheatPayload = usedCheat ? { forcedDice: null } : {};
-
-      if (newSixes >= 3) {
-        const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
-        await update(roomRef, {
-          ...clearCheatPayload,
-          diceValue: rolled,
-          consecutiveSixes: 0,
-          turnIndex: nextTurn,
-          turnPhase: 'roll',
-          lastMessage: `${me.name} dapat 6 tiga kali! Giliran hangus.`,
-          updatedAt: Date.now()
-        });
-        return;
-      }
-
-      const myTokens = roomData.tokens[me.color];
-      const movableIndices = myTokens
-        .map((step, idx) => canTokenMove(step, rolled) ? idx : -1)
-        .filter(idx => idx !== -1);
-
-      if (movableIndices.length === 0) {
-        const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
-        await update(roomRef, {
-          ...clearCheatPayload,
-          diceValue: rolled,
-          consecutiveSixes: 0,
-          turnIndex: nextTurn,
-          turnPhase: 'roll',
-          lastMessage: `${me.name} lempar ${rolled} (tidak ada pion bisa jalan).`,
-          updatedAt: Date.now()
-        });
-        return;
-      }
-
-      await update(roomRef, {
-        ...clearCheatPayload,
-        diceValue: rolled,
-        consecutiveSixes: newSixes,
-        turnPhase: 'move',
-        lastMessage: `${me.name} melempar angka ${rolled}. Pilih pion!`,
-        updatedAt: Date.now()
-      });
-    }, 480);
-  });
-
-  // =========================================================================
-  // AKSI MENGGERAKKAN PION & CEK MAKAN LAWAN
-  // =========================================================================
-  async function handleMoveToken(tokenIdx) {
-    ensureAudio();
-    if (!roomData || roomData.turnPhase !== 'move' || isAnimatingHop) return;
-    const me = roomData.players.find(p => p.id === myPlayerId);
-    const activePlayer = roomData.players[roomData.turnIndex];
-    if (!me || !activePlayer || me.id !== activePlayer.id) return;
-
-    const dice = roomData.diceValue;
-    const updatedTokens = JSON.parse(JSON.stringify(roomData.tokens));
-    const currentStep = updatedTokens[me.color][tokenIdx];
-
-    if (!canTokenMove(currentStep, dice)) return;
-
-    const nextStep = currentStep === -1 ? 0 : currentStep + dice;
-    updatedTokens[me.color][tokenIdx] = nextStep;
-
-    let capturedOpponent = false;
-    let reachedGoal = nextStep === 56;
-
-    if (nextStep >= 0 && nextStep <= 50) {
-      const myGlobalIdx = getGlobalTrackIndex(me.color, nextStep);
-      const isSafe = SAFE_INDICES.includes(myGlobalIdx);
-
-      if (!isSafe) {
-        roomData.players.forEach(other => {
-          if (other.color === me.color) return;
-          updatedTokens[other.color] = updatedTokens[other.color].map(otherStep => {
-            if (otherStep >= 0 && otherStep <= 50) {
-              const otherGlobalIdx = getGlobalTrackIndex(other.color, otherStep);
-              if (otherGlobalIdx === myGlobalIdx) {
-                capturedOpponent = true;
-                return -1;
-              }
-            }
-            return otherStep;
-          });
-        });
-      }
-    }
-
-    const isWinner = updatedTokens[me.color].every(s => s === 56);
-    const roomRef = ref(rtdb, `ludo_rooms/${roomData.code}`);
-
-    if (isWinner) {
-      await update(roomRef, {
-        tokens: updatedTokens,
-        status: 'finished',
-        winner: { id: me.id, name: me.name, color: me.color },
-        lastMessage: `${me.name} memenangkan permainan!`,
-        updatedAt: Date.now()
-      });
-      return;
-    }
-
-    const getsBonusRoll = (dice === 6) || capturedOpponent || reachedGoal;
-    const nextTurnIndex = getsBonusRoll
-      ? roomData.turnIndex
-      : (roomData.turnIndex + 1) % roomData.players.length;
-
-    let statusMsg = `${me.name} melangkah ${dice} petak.`;
-    if (capturedOpponent) statusMsg = `${me.name} memakan pion lawan! Bonus lempar dadu!`;
-    else if (reachedGoal) statusMsg = `Pion ${me.name} masuk finis! Bonus lempar dadu!`;
-    else if (dice === 6) statusMsg = `Angka 6! ${me.name} dapat bonus lempar dadu!`;
-
-    await update(roomRef, {
-      tokens: updatedTokens,
-      turnIndex: nextTurnIndex,
-      turnPhase: 'roll',
-      diceValue: null,
-      consecutiveSixes: getsBonusRoll ? roomData.consecutiveSixes : 0,
-      lastMessage: statusMsg,
-      updatedAt: Date.now()
-    });
-  }
-
-  // Pulihkan sesi room otomatis jika halaman di-refresh di HP
-  if (currentRoomCode) {
-    subscribeToRoom(currentRoomCode);
-  }
 </script>
 
 </body>
