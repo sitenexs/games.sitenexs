@@ -1,1860 +1,1219 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ludo King Online - Multiplayer Real-Time</title>
-    <!-- Menggunakan Google Fonts 'Plus Jakarta Sans' & 'Inter' untuk tipografi modern -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ==========================================================================
-           1. VARIABEL DESAIN & RESET (LIGHT MODE MODERN)
-           ========================================================================== */
-        :root {
-            --bg-body: #F3F5F9;
-            --bg-card: #FFFFFF;
-            --text-main: #1E293B;
-            --text-muted: #64748B;
-            --border-light: #E2E8F0;
-            
-            /* Warna Pemain Ludo */
-            --red: #EF4444;
-            --red-dark: #B91C1C;
-            --red-light: #FEE2E2;
-            
-            --green: #10B981;
-            --green-dark: #047857;
-            --green-light: #D1FAE5;
-            
-            --yellow: #F59E0B;
-            --yellow-dark: #B45309;
-            --yellow-light: #FEF3C7;
-            
-            --blue: #3B82F6;
-            --blue-dark: #1D4ED8;
-            --blue-light: #DBEAFE;
-
-            --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
-            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-            --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
-            --radius-lg: 20px;
-            --radius-md: 14px;
-            --radius-sm: 10px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-body);
-            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, .brand-font {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        /* ==========================================================================
-           2. UTILITAS & KOMPONEN KARTU (CARD UI)
-           ========================================================================== */
-        .hidden {
-            display: none !important;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            padding: 28px;
-            width: 100%;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        /* Toast Notification (Pengganti alert) */
-        #toast-container {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 90%;
-            max-width: 380px;
-            pointer-events: none;
-        }
-
-        .toast {
-            background: #1E293B;
-            color: #FFFFFF;
-            padding: 12px 18px;
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            font-weight: 500;
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            pointer-events: auto;
-        }
-
-        .toast.error { background: var(--red-dark); }
-        .toast.success { background: var(--green-dark); }
-        .toast.info { background: #1E293B; }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Tombol Interaktif */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 20px;
-            border-radius: var(--radius-sm);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.18s ease;
-            user-select: none;
-        }
-
-        .btn:active:not(:disabled) {
-            transform: scale(0.97);
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-            transform: translateY(-1px);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
-        }
-
-        .btn-outline {
-            background: #F8FAFC;
-            color: var(--text-main);
-            border: 1.5px solid var(--border-light);
-        }
-
-        .btn-outline:hover:not(:disabled) {
-            background: #F1F5F9;
-            border-color: #CBD5E1;
-        }
-
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 13px;
-        }
-
-        /* Form Inputs */
-        .input-group {
-            margin-bottom: 16px;
-            text-align: left;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .input-control {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: var(--radius-sm);
-            border: 1.5px solid var(--border-light);
-            background: #F8FAFC;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-main);
-            transition: border-color 0.2s, background 0.2s;
-        }
-
-        .input-control:focus {
-            outline: none;
-            border-color: var(--blue);
-            background: #FFFFFF;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-        }
-
-        /* ==========================================================================
-           3. TAMPILAN LOBBY (BUAT / GABUNG ROOM)
-           ========================================================================== */
-        #lobby-view {
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 68px;
-            height: 68px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-            border: 2px solid #FDE68A;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .lobby-title {
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-
-        .lobby-subtitle {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin: 20px 0;
-        }
-
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .divider:not(:empty)::before { margin-right: 12px; }
-        .divider:not(:empty)::after { margin-left: 12px; }
-
-        .join-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .join-row .input-control {
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .connection-status {
-            margin-top: 18px;
-            font-size: 12px;
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #F8FAFC;
-            padding: 6px 12px;
-            border-radius: 99px;
-            border: 1px solid var(--border-light);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #94A3B8;
-        }
-
-        .status-dot.online {
-            background: var(--green);
-            box-shadow: 0 0 0 3px var(--green-light);
-        }
-
-        /* ==========================================================================
-           4. TAMPILAN RUANG TUNGGU (WAITING ROOM)
-           ========================================================================== */
-        #waiting-view {
-            max-width: 480px;
-            width: 100%;
-        }
-
-        .room-code-box {
-            background: #F8FAFC;
-            border: 1.5px dashed #CBD5E1;
-            border-radius: var(--radius-md);
-            padding: 16px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .room-code-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .room-code-value {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: 4px;
-            color: var(--blue-dark);
-            margin: 6px 0 10px;
-        }
-
-        .slot-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .player-slot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            border-radius: var(--radius-md);
-            background: #F8FAFC;
-            border: 1.5px solid var(--border-light);
-        }
-
-        .slot-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .color-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 12px;
-        }
-
-        .slot-name {
-            font-weight: 600;
-            font-size: 15px;
-        }
-
-        .slot-tag {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: #E2E8F0;
-            color: #475569;
-        }
-
-        /* ==========================================================================
-           5. TAMPILAN PERMAINAN (GAME ARENA & PAPAN 15x15)
-           ========================================================================== */
-        #game-view {
-            width: 100%;
-            max-width: 1020px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Header Bar Game */
-        .game-topbar {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 12px 18px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-light);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .room-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #F1F5F9;
-            padding: 6px 12px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
-        .turn-banner {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 6px 14px;
-            border-radius: 99px;
-            background: var(--blue-light);
-            color: var(--blue-dark);
-            transition: all 0.3s ease;
-        }
-
-        /* Layout Utama: Papan di Kiri/Tengah, Kontrol & Pemain di Kanan/Bawah */
-        .game-workspace {
-            display: grid;
-            grid-template-columns: 1fr 310px;
-            gap: 20px;
-            align-items: start;
-        }
-
-        @media (max-width: 860px) {
-            .game-workspace {
-                grid-template-columns: 1fr;
-                justify-items: center;
-            }
-        }
-
-        /* Wadah Papan Ludo Responsif */
-        .board-card {
-            background: var(--bg-card);
-            padding: 12px;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            width: 100%;
-            max-width: 560px;
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #ludo-board {
-            width: 100%;
-            height: 100%;
-            display: grid;
-            grid-template-columns: repeat(15, 1fr);
-            grid-template-rows: repeat(15, 1fr);
-            border: 2px solid #334155;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #FFFFFF;
-            position: relative;
-        }
-
-        /* Sel Papan 15x15 */
-        .cell {
-            border: 0.5px solid #CBD5E1;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-        }
-
-        /* Warna Jalur & Home Stretch */
-        .cell.bg-red { background-color: var(--red); border-color: rgba(0,0,0,0.12); }
-        .cell.bg-green { background-color: var(--green); border-color: rgba(0,0,0,0.12); }
-        .cell.bg-yellow { background-color: var(--yellow); border-color: rgba(0,0,0,0.12); }
-        .cell.bg-blue { background-color: var(--blue); border-color: rgba(0,0,0,0.12); }
-
-        /* Petak Aman (Bintang) */
-        .cell.safe-star::after {
-            content: '★';
-            font-size: clamp(11px, 2.2vw, 18px);
-            color: rgba(15, 23, 42, 0.35);
-            position: absolute;
-            pointer-events: none;
-        }
-
-        .cell.bg-red.safe-star::after,
-        .cell.bg-green.safe-star::after,
-        .cell.bg-yellow.safe-star::after,
-        .cell.bg-blue.safe-star::after {
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        /* Markas Besar (Yard 6x6 di 4 Sudut) */
-        .yard {
-            grid-column: span 6;
-            grid-row: span 6;
-            padding: 14%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #334155;
-        }
-
-        .yard.red { background-color: var(--red); }
-        .yard.green { background-color: var(--green); }
-        .yard.yellow { background-color: var(--yellow); }
-        .yard.blue { background-color: var(--blue); }
-
-        .yard-inner {
-            width: 100%;
-            height: 100%;
-            background: #FFFFFF;
-            border-radius: 16%;
-            box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 14%;
-            padding: 16%;
-        }
-
-        .yard-spot {
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .yard.red .yard-spot { background: var(--red-light); border: 2px solid var(--red); }
-        .yard.green .yard-spot { background: var(--green-light); border: 2px solid var(--green); }
-        .yard.yellow .yard-spot { background: var(--yellow-light); border: 2px solid var(--yellow); }
-        .yard.blue .yard-spot { background: var(--blue-light); border: 2px solid var(--blue); }
-
-        /* Pusat Finis (3x3 Tengah) */
-        .center-home {
-            grid-column: 7 / 10;
-            grid-row: 7 / 10;
-            position: relative;
-            border: 1px solid #334155;
-            background: conic-gradient(
-                from -45deg,
-                var(--green) 0deg 90deg,
-                var(--yellow) 90deg 180deg,
-                var(--blue) 180deg 270deg,
-                var(--red) 270deg 360deg
-            );
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .center-home::before {
-            content: '👑';
-            font-size: clamp(16px, 3vw, 24px);
-            background: rgba(255,255,255,0.9);
-            width: 44%;
-            height: 44%;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-        }
-
-        /* ==========================================================================
-           6. PION LUDO & ANIMASI LANGKAH
-           ========================================================================== */
-        .token {
-            width: 78%;
-            height: 78%;
-            max-width: 28px;
-            max-height: 28px;
-            border-radius: 50%;
-            border: 2.5px solid #FFFFFF;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 -2px 4px rgba(0,0,0,0.25);
-            position: relative;
-            z-index: 10;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .token::after {
-            content: '';
-            width: 42%;
-            height: 42%;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.45);
-        }
-
-        .token.red { background: radial-gradient(circle at 30% 30%, #F87171, var(--red-dark)); }
-        .token.green { background: radial-gradient(circle at 30% 30%, #34D399, var(--green-dark)); }
-        .token.yellow { background: radial-gradient(circle at 30% 30%, #FBBF24, var(--yellow-dark)); }
-        .token.blue { background: radial-gradient(circle at 30% 30%, #60A5FA, var(--blue-dark)); }
-
-        /* Penyesuaian ukuran jika beberapa pion berada di satu petak */
-        .cell.multi-2 .token { width: 52%; height: 52%; margin: -2px; }
-        .cell.multi-3 .token, .cell.multi-4 .token { width: 44%; height: 44%; margin: -2px; }
-        .cell { flex-wrap: wrap; align-content: center; }
-
-        /* Pion yang dapat digerakkan (Legal Move) */
-        .token.movable {
-            cursor: pointer;
-            z-index: 25;
-            animation: pulseToken 1s infinite ease-in-out;
-            box-shadow: 0 0 0 3px #FFFFFF, 0 0 12px 4px rgba(15, 23, 42, 0.55);
-        }
-
-        @keyframes pulseToken {
-            0%, 100% { transform: scale(1.08); }
-            50% { transform: scale(1.26); }
-        }
-
-        /* ==========================================================================
-           7. PANEL SAMPING (DADU INTERAKTIF & KARTU PEMAIN)
-           ========================================================================== */
-        .side-panel {
-            width: 100%;
-            max-width: 560px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .dice-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        /* Dadu 3D CSS */
-        .dice-stage {
-            width: 76px;
-            height: 76px;
-            perspective: 400px;
-            margin: 10px 0 16px;
-            cursor: pointer;
-        }
-
-        .dice-cube {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.3, 1.1);
-        }
-
-        .dice-cube.rolling {
-            animation: spinDice 0.45s infinite linear;
-        }
-
-        @keyframes spinDice {
-            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-            50% { transform: rotateX(180deg) rotateY(220deg) rotateZ(90deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
-        }
-
-        .dice-face {
-            position: absolute;
-            width: 76px;
-            height: 76px;
-            background: linear-gradient(145deg, #FFFFFF, #F1F5F9);
-            border: 2px solid #CBD5E1;
-            border-radius: 16px;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.06);
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            padding: 12px;
-            gap: 4px;
-        }
-
-        .pip {
-            background: #1E293B;
-            border-radius: 50%;
-            width: 12px;
-            height: 12px;
-            align-self: center;
-            justify-self: center;
-        }
-
-        .pip.red-pip { background: var(--red); width: 14px; height: 14px; }
-
-        /* Posisi 6 sisi kubus dadu */
-        .face-1 { transform: rotateY(0deg) translateZ(38px); }
-        .face-2 { transform: rotateY(90deg) translateZ(38px); }
-        .face-3 { transform: rotateY(180deg) translateZ(38px); }
-        .face-4 { transform: rotateY(-90deg) translateZ(38px); }
-        .face-5 { transform: rotateX(90deg) translateZ(38px); }
-        .face-6 { transform: rotateX(-90deg) translateZ(38px); }
-
-        /* Rotasi untuk menampilkan angka tertentu */
-        .show-1 { transform: rotateX(0deg) rotateY(0deg); }
-        .show-2 { transform: rotateX(0deg) rotateY(-90deg); }
-        .show-3 { transform: rotateX(0deg) rotateY(-180deg); }
-        .show-4 { transform: rotateX(0deg) rotateY(90deg); }
-        .show-5 { transform: rotateX(-90deg) rotateY(0deg); }
-        .show-6 { transform: rotateX(90deg) rotateY(0deg); }
-
-        .dice-hint {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            min-height: 20px;
-        }
-
-        /* Daftar Status Pemain di Samping */
-        .players-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        @media (max-width: 860px) {
-            .players-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .player-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            border: 2px solid transparent;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.25s ease;
-        }
-
-        .player-card.active-turn {
-            border-color: var(--blue);
-            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.18);
-            transform: translateY(-2px);
-        }
-
-        .player-card.inactive-slot {
-            opacity: 0.45;
-        }
-
-        .p-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            overflow: hidden;
-        }
-
-        .p-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            color: white;
-            font-weight: 800;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .p-details {
-            overflow: hidden;
-        }
-
-        .p-name {
-            font-weight: 700;
-            font-size: 14px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .p-score {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* Modal Kemenangan */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 16px;
-        }
-
-        .modal-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 32px 24px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: var(--shadow-lg);
-            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ludo King Online Real-Time</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-clay: inset 0 2px 4px rgba(255,255,255,0.8), 0 6px 14px rgba(15, 23, 42, 0.1);
+
+      --red: #ef4444;
+      --red-dark: #b91c1c;
+      --red-light: #fee2e2;
+
+      --green: #22c55e;
+      --green-dark: #15803d;
+      --green-light: #dcfce7;
+
+      --yellow: #eab308;
+      --yellow-dark: #a16207;
+      --yellow-light: #fef9c3;
+
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --blue-light: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .status-badge.online {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .status-badge.error {
+      background: var(--red-light);
+      color: var(--red-dark);
+    }
+
+    /* Form & Lobby */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-clay);
+      transition: transform 0.1s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      box-shadow: none;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .join-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .join-row .input-box {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Waiting Room */
+    .room-code-box {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .room-code-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .room-code-value {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--blue-dark);
+      margin: 4px 0;
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .player-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Game Board 15x15 */
+    .game-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .turn-banner {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border-soft);
+    }
+
+    .board-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: repeat(15, 1fr);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .cell {
+      border: 0.5px solid #cbd5e1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell.safe::after {
+      content: '★';
+      font-size: 11px;
+      color: rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+    }
+
+    .bg-red { background: var(--red); }
+    .bg-green { background: var(--green); }
+    .bg-yellow { background: var(--yellow); }
+    .bg-blue { background: var(--blue); }
+
+    .base-red { background: var(--red); border: none; }
+    .base-green { background: var(--green); border: none; }
+    .base-yellow { background: var(--yellow); border: none; }
+    .base-blue { background: var(--blue); border: none; }
+
+    .base-inner {
+      background: #ffffff;
+      border-radius: 6px;
+      border: none;
+    }
+
+    .center-home {
+      grid-column: 7 / 10;
+      grid-row: 7 / 10;
+      background: conic-gradient(
+        from 45deg,
+        var(--green) 0deg 90deg,
+        var(--yellow) 90deg 180deg,
+        var(--blue) 180deg 270deg,
+        var(--red) 270deg 360deg
+      );
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    /* Tokens / Pion */
+    .token-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .token {
+      width: 72%;
+      height: 72%;
+      max-width: 18px;
+      max-height: 18px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+      pointer-events: auto;
+      cursor: default;
+      transition: transform 0.15s;
+    }
+
+    .token.multi {
+      width: 44%;
+      height: 44%;
+    }
+
+    .token.red { background: var(--red-dark); }
+    .token.green { background: var(--green-dark); }
+    .token.yellow { background: var(--yellow-dark); }
+    .token.blue { background: var(--blue-dark); }
+
+    .token.movable {
+      cursor: pointer;
+      animation: pulseToken 0.75s infinite alternate;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.75);
+      z-index: 10;
+    }
+
+    @keyframes pulseToken {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.22); }
+    }
+
+    /* Controls & Dice */
+    .controls-panel {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .player-mini-info {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dice-box {
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-clay);
+      user-select: none;
+    }
+
+    .dice-box.rolling {
+      animation: spinDice 0.35s linear infinite;
+    }
+
+    .dice-box.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    @keyframes spinDice {
+      0% { transform: rotate(0deg) scale(0.9); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.9); }
+    }
+
+    .alert-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Wadah Notifikasi Toast -->
-    <div id="toast-container"></div>
+<div class="container">
+  <div class="header">
+    <h1>🎲 LUDO ONLINE</h1>
+    <span id="connStatus" class="status-badge">Menghubungkan...</span>
+  </div>
 
-    <!-- ======================================================================
-         1. VIEW LOBBY (BUAT ROOM / GABUNG ROOM)
-         ====================================================================== -->
-    <section id="lobby-view" class="card">
-        <div class="logo-badge">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
-            </svg>
-        </div>
-        <h1 class="lobby-title">Ludo King Online</h1>
-        <p class="lobby-subtitle">Mainkan Ludo klasik bersama teman secara real-time</p>
-
-        <div class="input-group">
-            <label for="player-name">Nama Panggilan Anda</label>
-            <input type="text" id="player-name" class="input-control" placeholder="Masukkan nama Anda..." maxlength="14">
-        </div>
-
-        <div class="input-group">
-            <label for="max-players">Jumlah Pemain (Room Baru)</label>
-            <select id="max-players" class="input-control">
-                <option value="2">2 Pemain (Merah vs Kuning)</option>
-                <option value="4" selected>4 Pemain (Merah, Hijau, Kuning, Biru)</option>
-            </select>
-        </div>
-
-        <button id="btn-create-room" class="btn btn-primary" style="width: 100%;" disabled>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Buat Room Baru
-        </button>
-
-        <div class="divider">atau gabung room</div>
-
-        <div class="join-row">
-            <input type="text" id="room-code-input" class="input-control" placeholder="KODE" maxlength="6">
-            <button id="btn-join-room" class="btn btn-success" disabled>Gabung</button>
-        </div>
-
-        <div class="connection-status">
-            <span id="conn-dot" class="status-dot"></span>
-            <span id="conn-text">Menghubungkan ke server...</span>
-        </div>
-    </section>
-
-    <!-- ======================================================================
-         2. VIEW WAITING ROOM (MENUNGGU PEMAIN BERGABUNG)
-         ====================================================================== -->
-    <section id="waiting-view" class="card hidden">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-            <h2 style="font-size: 20px;">Ruang Tunggu</h2>
-            <button id="btn-leave-waiting" class="btn btn-outline btn-sm">Keluar</button>
-        </div>
-
-        <div class="room-code-box">
-            <div class="room-code-label">Bagikan Kode Room Ini ke Teman</div>
-            <div id="display-room-code" class="room-code-value">------</div>
-            <button id="btn-copy-code" class="btn btn-outline btn-sm">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                Salin Kode Room
-            </button>
-        </div>
-
-        <div id="waiting-slots" class="slot-list">
-            <!-- Slot pemain akan dirender dinamis -->
-        </div>
-
-        <button id="btn-start-game" class="btn btn-primary" style="width: 100%;">
-            Mulai Permainan Sekarang
-        </button>
-        <p id="waiting-host-note" style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px;">
-            Host dapat memulai permainan kapan saja setelah minimal 2 pemain bergabung.
-        </p>
-    </section>
-
-    <!-- ======================================================================
-         3. VIEW GAME ARENA (PAPAN 15x15 & KONTROL REAL-TIME)
-         ====================================================================== -->
-    <main id="game-view" class="hidden">
-        <!-- Top Bar -->
-        <header class="game-topbar">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div id="game-room-badge" class="room-pill" title="Klik untuk menyalin kode">
-                    <span>Room:</span>
-                    <strong id="game-room-code">------</strong>
-                </div>
-                <button id="btn-sound-toggle" class="btn btn-outline btn-sm" title="Suara Efek">🔊</button>
-            </div>
-
-            <div id="turn-indicator" class="turn-banner">
-                Menunggu giliran...
-            </div>
-
-            <button id="btn-exit-game" class="btn btn-outline btn-sm">Keluar</button>
-        </header>
-
-        <!-- Area Utama -->
-        <div class="game-workspace">
-            <!-- Papan Ludo 15x15 -->
-            <div class="board-card">
-                <div id="ludo-board"></div>
-            </div>
-
-            <!-- Panel Kontrol Kanan/Bawah -->
-            <aside class="side-panel">
-                <!-- Kartu Dadu -->
-                <div class="dice-card">
-                    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
-                        Dadu Giliran
-                    </div>
-
-                    <div id="dice-stage" class="dice-stage" title="Klik untuk melempar dadu">
-                        <div id="dice-cube" class="dice-cube show-1">
-                            <!-- Sisi 1 -->
-                            <div class="dice-face face-1">
-                                <span></span><span></span><span></span>
-                                <span></span><span class="pip red-pip"></span><span></span>
-                                <span></span><span></span><span></span>
-                            </div>
-                            <!-- Sisi 2 -->
-                            <div class="dice-face face-2">
-                                <span class="pip"></span><span></span><span></span>
-                                <span></span><span></span><span></span>
-                                <span></span><span></span><span class="pip"></span>
-                            </div>
-                            <!-- Sisi 3 -->
-                            <div class="dice-face face-3">
-                                <span class="pip"></span><span></span><span></span>
-                                <span></span><span class="pip"></span><span></span>
-                                <span></span><span></span><span class="pip"></span>
-                            </div>
-                            <!-- Sisi 4 -->
-                            <div class="dice-face face-4">
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                                <span></span><span></span><span></span>
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                            </div>
-                            <!-- Sisi 5 -->
-                            <div class="dice-face face-5">
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                                <span></span><span class="pip"></span><span></span>
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                            </div>
-                            <!-- Sisi 6 -->
-                            <div class="dice-face face-6">
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                                <span class="pip"></span><span></span><span class="pip"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button id="btn-roll-dice" class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" disabled>
-                        🎲 Lempar Dadu
-                    </button>
-                    <div id="dice-hint" class="dice-hint">Menunggu pemain...</div>
-                </div>
-
-                <!-- Daftar Status 4 Pemain -->
-                <div id="game-players-list" class="players-grid"></div>
-            </aside>
-        </div>
-    </main>
-
-    <!-- ======================================================================
-         4. MODAL KEMENANGAN
-         ====================================================================== -->
-    <div id="winner-modal" class="modal-backdrop hidden">
-        <div class="modal-card">
-            <div style="font-size: 56px; margin-bottom: 10px;">🏆</div>
-            <h2 style="font-size: 24px; margin-bottom: 6px;">Permainan Selesai!</h2>
-            <p id="winner-text" style="font-size: 16px; color: var(--text-muted); margin-bottom: 24px;">
-                Selamat kepada pemenang!
-            </p>
-            <button id="btn-back-lobby" class="btn btn-primary" style="width: 100%;">
-                Kembali ke Lobby Utama
-            </button>
-        </div>
+  <!-- VIEW 1: LOBBY -->
+  <div id="lobbyView" class="view active">
+    <div class="form-group">
+      <label>NAMA PEMAIN KAMU</label>
+      <input type="text" id="playerNameInput" class="input-box" placeholder="Masukkan nama panggilan..." maxlength="15" />
     </div>
 
-    <!-- ======================================================================
-         5. LOGIKA FIREBASE REAL-TIME & MESIN PERMAINAN LUDO
-         ====================================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <div class="form-group">
+      <label>JUMLAH PEMAIN (ROOM BARU)</label>
+      <select id="maxPlayersSelect" class="input-box">
+        <option value="2">2 Pemain (1 vs 1)</option>
+        <option value="3">3 Pemain</option>
+        <option value="4" selected>4 Pemain</option>
+      </select>
+    </div>
 
-        // ----------------------------------------------------------------------
-        // A. INISIALISASI FIREBASE & OTENTIKASI
-        // ----------------------------------------------------------------------
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ludo-king-online-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' 
-            ? JSON.parse(__firebase_config) 
-            : { apiKey: "demo-key", projectId: "demo-project" };
+    <button id="createRoomBtn" class="btn btn-primary">➕ Buat Room Online Baru</button>
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    <div class="divider">ATAU GABUNG ROOM TEMAN</div>
 
-        let currentUser = null;
-        let currentRoomCode = null;
-        let unsubscribeRoom = null;
-        let roomData = null;
-        let isRollingLocal = false;
-        let isMovingLocal = false;
-        let soundEnabled = true;
+    <div class="join-row">
+      <input type="text" id="roomCodeInput" class="input-box" placeholder="KODE 6 HURUF" maxlength="6" />
+      <button id="joinRoomBtn" class="btn btn-success" style="width: 45%;">Gabung</button>
+    </div>
 
-        // Efek suara sintetis ringan (Web Audio API tanpa file eksternal)
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playTone(freq, type = 'sine', duration = 0.1, vol = 0.1) {
-            if (!soundEnabled) return;
-            try {
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
+    <div id="lobbyError" class="alert-box"></div>
+  </div>
+
+  <!-- VIEW 2: WAITING ROOM -->
+  <div id="waitingView" class="view">
+    <div class="room-code-box">
+      <span>BAGIKAN KODE INI KE TEMANMU</span>
+      <div id="displayRoomCode" class="room-code-value">------</div>
+      <button id="copyCodeBtn" class="btn btn-outline" style="padding: 6px 10px; font-size: 12px; width: auto;">📋 Salin Kode Room</button>
+    </div>
+
+    <div id="playerListContainer" class="player-list"></div>
+
+    <button id="startGameBtn" class="btn btn-success" style="margin-bottom: 8px; display: none;">▶ Mulai Permainan Sekarang</button>
+    <button id="leaveRoomBtn" class="btn btn-outline">Keluar dari Room</button>
+  </div>
+
+  <!-- VIEW 3: GAME BOARD -->
+  <div id="gameView" class="view">
+    <div class="game-top-bar">
+      <div id="turnBanner" class="turn-banner">Giliran: -</div>
+      <button id="exitGameBtn" class="btn btn-outline" style="width: auto; padding: 7px 10px; font-size: 12px;">Keluar</button>
+    </div>
+
+    <div id="ludoBoard" class="board-wrapper"></div>
+
+    <div class="controls-panel">
+      <div class="player-mini-info">
+        <div id="myRoleText">Warna Kamu: -</div>
+        <div id="gameInfoText" style="color: var(--text-muted); font-size: 11px; margin-top: 2px;">Menunggu lemparan dadu...</div>
+      </div>
+      <div id="diceBtn" class="dice-box disabled">🎲</div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK Modular -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // =========================================================================
+  // PENTING: GANTI KONFIGURASI DI BAWAH INI DENGAN PROJECT FIREBASE KAMU SENDIRI
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "ISI_API_KEY_FIREBASE_KAMU",
+    authDomain: "PROJECT_ID.firebaseapp.com",
+    projectId: "PROJECT_ID",
+    storageBucket: "PROJECT_ID.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+
+  let db = null;
+  const connStatus = document.getElementById('connStatus');
+
+  try {
+    if (firebaseConfig.apiKey === "ISI_API_KEY_FIREBASE_KAMU") {
+      connStatus.textContent = "Config Belum Diisi";
+      connStatus.className = "status-badge error";
+    } else {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      connStatus.textContent = "Firebase Siap";
+      connStatus.className = "status-badge online";
+    }
+  } catch (e) {
+    connStatus.textContent = "Gagal Init Firebase";
+    connStatus.className = "status-badge error";
+  }
+
+  // =========================================================================
+  // KOORDINAT PAPAN LUDO 15x15 (BARIS 0-14, KOLOM 0-14)
+  // =========================================================================
+  const COLORS = ['red', 'green', 'yellow', 'blue'];
+  const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
+
+  // 52 Langkah Lintasan Utama (Searah Jarum Jam mulai dari start Merah [6,1])
+  const MAIN_TRACK = [
+    [6,1],[6,2],[6,3],[6,4],[6,5],
+    [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+    [0,7],[0,8],
+    [1,8],[2,8],[3,8],[4,8],[5,8],
+    [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+    [7,14],[8,14],
+    [8,13],[8,12],[8,11],[8,10],[8,9],
+    [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+    [14,7],[14,6],
+    [13,6],[12,6],[11,6],[10,6],[9,6],
+    [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+    [7,0],[6,0]
+  ];
+
+  // Jalur Akhir (Home Stretch) masing-masing warna (index 51 - 56, 56 = Finis)
+  const HOME_STREAK = {
+    red:    [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+    green:  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+    yellow: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+    blue:   [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+  };
+
+  // Offset start pada MAIN_TRACK untuk tiap warna
+  const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
+
+  // Petak Aman (Index pada MAIN_TRACK)
+  const SAFE_INDICES = [0, 8, 13, 21, 26, 34, 39, 47];
+
+  // Koordinat 4 slot di dalam markas (Home Base)
+  const BASE_COORDS = {
+    red:    [[2,2],[2,3],[3,2],[3,3]],
+    green:  [[2,11],[2,12],[3,11],[3,12]],
+    yellow: [[11,11],[11,12],[12,11],[12,12]],
+    blue:   [[11,2],[11,3],[12,2],[12,3]]
+  };
+
+  // =========================================================================
+  // STATE LOKAL & SESI PEMAIN (localStorage)
+  // =========================================================================
+  let myPlayerId = localStorage.getItem('ludo_player_id');
+  if (!myPlayerId) {
+    myPlayerId = 'plr_' + Math.random().toString(36).substring(2, 10);
+    localStorage.setItem('ludo_player_id', myPlayerId);
+  }
+
+  let currentRoomCode = localStorage.getItem('ludo_room_code') || null;
+  let roomData = null;
+  let unsubscribeRoom = null;
+  let isRollingLocal = false;
+
+  // =========================================================================
+  // DOM ELEMENTS
+  // =========================================================================
+  const lobbyView = document.getElementById('lobbyView');
+  const waitingView = document.getElementById('waitingView');
+  const gameView = document.getElementById('gameView');
+
+  const playerNameInput = document.getElementById('playerNameInput');
+  const maxPlayersSelect = document.getElementById('maxPlayersSelect');
+  const createRoomBtn = document.getElementById('createRoomBtn');
+  const roomCodeInput = document.getElementById('roomCodeInput');
+  const joinRoomBtn = document.getElementById('joinRoomBtn');
+  const lobbyError = document.getElementById('lobbyError');
+
+  const displayRoomCode = document.getElementById('displayRoomCode');
+  const copyCodeBtn = document.getElementById('copyCodeBtn');
+  const playerListContainer = document.getElementById('playerListContainer');
+  const startGameBtn = document.getElementById('startGameBtn');
+  const leaveRoomBtn = document.getElementById('leaveRoomBtn');
+
+  const turnBanner = document.getElementById('turnBanner');
+  const exitGameBtn = document.getElementById('exitGameBtn');
+  const ludoBoard = document.getElementById('ludoBoard');
+  const myRoleText = document.getElementById('myRoleText');
+  const gameInfoText = document.getElementById('gameInfoText');
+  const diceBtn = document.getElementById('diceBtn');
+
+  playerNameInput.value = localStorage.getItem('ludo_player_name') || '';
+
+  function showError(msg) {
+    lobbyError.textContent = msg;
+    lobbyError.style.display = 'block';
+    setTimeout(() => { lobbyError.style.display = 'none'; }, 5000);
+  }
+
+  function switchView(viewName) {
+    [lobbyView, waitingView, gameView].forEach(v => v.classList.remove('active'));
+    if (viewName === 'lobby') lobbyView.classList.add('active');
+    if (viewName === 'waiting') waitingView.classList.add('active');
+    if (viewName === 'game') gameView.classList.add('active');
+  }
+
+  function generateRoomCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+  }
+
+  // =========================================================================
+  // RENDER PAPAN STATIS 15x15
+  // =========================================================================
+  const cellElements = {};
+
+  function buildBoardGrid() {
+    ludoBoard.innerHTML = '';
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        // Bagian tengah 3x3 digabung jadi segitiga finis
+        if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
+          if (r === 6 && c === 6) {
+            const center = document.createElement('div');
+            center.className = 'center-home';
+            center.textContent = 'WIN';
+            ludoBoard.appendChild(center);
+          }
+          continue;
         }
 
-        const SFX = {
-            roll: () => { playTone(320, 'triangle', 0.08, 0.12); setTimeout(() => playTone(440, 'triangle', 0.08, 0.12), 70); },
-            step: () => playTone(520, 'sine', 0.07, 0.1),
-            capture: () => { playTone(220, 'sawtooth', 0.15, 0.15); setTimeout(() => playTone(150, 'sawtooth', 0.25, 0.15), 100); },
-            home: () => { playTone(523, 'sine', 0.12, 0.15); setTimeout(() => playTone(659, 'sine', 0.12, 0.15), 110); setTimeout(() => playTone(784, 'sine', 0.25, 0.15), 220); }
-        };
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.dataset.r = r;
+        cell.dataset.c = c;
 
-        // Autentikasi sebelum mengakses Firestore (Rule 3)
-        async function initAuth() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-                document.getElementById('conn-dot').classList.add('online');
-                document.getElementById('conn-text').textContent = 'Terhubung Real-Time';
-                document.getElementById('btn-create-room').disabled = false;
-                document.getElementById('btn-join-room').disabled = false;
-            } catch (err) {
-                console.error("Auth error:", err);
-                document.getElementById('conn-text').textContent = 'Gagal terhubung ke server';
-                showToast('Gagal menginisialisasi koneksi server.', 'error');
-            }
-        }
-        initAuth();
-
-        // Helper Path Firestore (Rule 1: /artifacts/{appId}/public/data/{collectionName}/{docId})
-        function getRoomDocRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'ludo_rooms', code);
+        // Area Markas 6x6
+        if (r < 6 && c < 6) {
+          cell.classList.add('base-red');
+          if (r >= 1 && r <= 4 && c >= 1 && c <= 4) cell.classList.add('base-inner');
+        } else if (r < 6 && c > 8) {
+          cell.classList.add('base-green');
+          if (r >= 1 && r <= 4 && c >= 10 && c <= 13) cell.classList.add('base-inner');
+        } else if (r > 8 && c > 8) {
+          cell.classList.add('base-yellow');
+          if (r >= 10 && r <= 13 && c >= 10 && c <= 13) cell.classList.add('base-inner');
+        } else if (r > 8 && c < 6) {
+          cell.classList.add('base-blue');
+          if (r >= 10 && r <= 13 && c >= 1 && c <= 4) cell.classList.add('base-inner');
         }
 
-        // ----------------------------------------------------------------------
-        // B. PETA KOORDINAT PAPAN LUDO 15x15 (STANDAR INTERNASIONAL)
-        // ----------------------------------------------------------------------
-        const COLORS = ['red', 'green', 'yellow', 'blue'];
-        const COLOR_LABELS = { red: 'Merah', green: 'Hijau', yellow: 'Kuning', blue: 'Biru' };
-        const COLOR_HEX = { red: '#EF4444', green: '#10B981', yellow: '#F59E0B', blue: '#3B82F6' };
+        // Jalur Home Stretch & Start Cell
+        if (r === 7 && c >= 1 && c <= 5) cell.classList.add('bg-red');
+        if (r === 6 && c === 1) cell.classList.add('bg-red');
 
-        // 52 petak lintasan utama searah jarum jam (baris 0-14, kolom 0-14)
-        const MAIN_TRACK = [
-            // Mulai Merah (index 0) -> bergerak ke kanan di baris 6
-            [6, 1], [6, 2], [6, 3], [6, 4], [6, 5],
-            // Naik di kolom 6
-            [5, 6], [4, 6], [3, 6], [2, 6], [1, 6], [0, 6],
-            // Belok kanan di baris 0
-            [0, 7], [0, 8],
-            // Mulai Hijau (index 13) -> turun di kolom 8
-            [1, 8], [2, 8], [3, 8], [4, 8], [5, 8],
-            // Belok kanan di baris 6
-            [6, 9], [6, 10], [6, 11], [6, 12], [6, 13], [6, 14],
-            // Turun di kolom 14
-            [7, 14], [8, 14],
-            // Mulai Kuning (index 26) -> bergerak ke kiri di baris 8
-            [8, 13], [8, 12], [8, 11], [8, 10], [8, 9],
-            // Turun di kolom 8
-            [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8],
-            // Belok kiri di baris 14
-            [14, 7], [14, 6],
-            // Mulai Biru (index 39) -> naik di kolom 6
-            [13, 6], [12, 6], [11, 6], [10, 6], [9, 6],
-            // Belok kiri di baris 8
-            [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0],
-            // Naik di kolom 0
-            [7, 0], [6, 0]
+        if (c === 7 && r >= 1 && r <= 5) cell.classList.add('bg-green');
+        if (r === 1 && c === 8) cell.classList.add('bg-green');
+
+        if (r === 7 && c >= 9 && c <= 13) cell.classList.add('bg-yellow');
+        if (r === 8 && c === 13) cell.classList.add('bg-yellow');
+
+        if (c === 7 && r >= 9 && r <= 13) cell.classList.add('bg-blue');
+        if (r === 13 && c === 6) cell.classList.add('bg-blue');
+
+        // Tandai petak aman
+        SAFE_INDICES.forEach(idx => {
+          const [sr, sc] = MAIN_TRACK[idx];
+          if (sr === r && sc === c) cell.classList.add('safe');
+        });
+
+        const tokenLayer = document.createElement('div');
+        tokenLayer.className = 'token-container';
+        cell.appendChild(tokenLayer);
+
+        ludoBoard.appendChild(cell);
+        cellElements[`${r},${c}`] = tokenLayer;
+      }
+    }
+  }
+
+  buildBoardGrid();
+
+  // =========================================================================
+  // LOGIKA PERGERAKAN & ATURAN LUDO
+  // =========================================================================
+  // step: -1 = di markas, 0..50 = lintasan utama, 51..55 = home stretch, 56 = finis
+  function getCoordForToken(color, tokenIdx, step) {
+    if (step === -1) {
+      return BASE_COORDS[color][tokenIdx];
+    }
+    if (step >= 0 && step <= 50) {
+      const trackIdx = (START_OFFSET[color] + step) % 52;
+      return MAIN_TRACK[trackIdx];
+    }
+    if (step >= 51 && step <= 56) {
+      return HOME_STREAK[color][step - 51];
+    }
+    return [7, 7];
+  }
+
+  function getGlobalTrackIndex(color, step) {
+    if (step < 0 || step > 50) return -1;
+    return (START_OFFSET[color] + step) % 52;
+  }
+
+  function canTokenMove(step, diceValue) {
+    if (step === 56) return false; // Sudah finis
+    if (step === -1) return diceValue === 6; // Butuh angka 6 keluar markas
+    return (step + diceValue) <= 56;
+  }
+
+  // =========================================================================
+  // FIREBASE REAL-TIME SYNC (BUAT / GABUNG / LISTENER)
+  // =========================================================================
+  createRoomBtn.addEventListener('click', async () => {
+    if (!db) return showError("Konfigurasi Firebase belum diisi di dalam kode HTML.");
+    const name = playerNameInput.value.trim();
+    if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
+
+    localStorage.setItem('ludo_player_name', name);
+    createRoomBtn.disabled = true;
+    createRoomBtn.textContent = "Membuat Room...";
+
+    try {
+      const code = generateRoomCode();
+      const maxPlayers = parseInt(maxPlayersSelect.value, 10);
+
+      const initialRoom = {
+        code,
+        hostId: myPlayerId,
+        maxPlayers,
+        status: 'waiting', // waiting | playing | finished
+        players: [
+          { id: myPlayerId, name, color: 'red' }
+        ],
+        tokens: {
+          red: [-1, -1, -1, -1],
+          green: [-1, -1, -1, -1],
+          yellow: [-1, -1, -1, -1],
+          blue: [-1, -1, -1, -1]
+        },
+        turnIndex: 0,
+        diceValue: null,
+        turnPhase: 'roll', // roll | move
+        consecutiveSixes: 0,
+        winner: null,
+        lastMessage: `${name} membuat room.`,
+        updatedAt: Date.now()
+      };
+
+      await setDoc(doc(db, 'ludo_rooms', code), initialRoom);
+      subscribeToRoom(code);
+    } catch (err) {
+      console.error(err);
+      showError("Gagal terhubung ke Firestore. Pastikan Firestore Rules sudah diset ke allow read, write: if true;");
+    } finally {
+      createRoomBtn.disabled = false;
+      createRoomBtn.textContent = "➕ Buat Room Online Baru";
+    }
+  });
+
+  joinRoomBtn.addEventListener('click', async () => {
+    if (!db) return showError("Konfigurasi Firebase belum diisi di dalam kode HTML.");
+    const name = playerNameInput.value.trim();
+    const code = roomCodeInput.value.trim().toUpperCase();
+
+    if (!name) return showError("Masukkan nama kamu terlebih dahulu.");
+    if (code.length < 6) return showError("Masukkan 6 karakter kode room.");
+
+    localStorage.setItem('ludo_player_name', name);
+    joinRoomBtn.disabled = true;
+    joinRoomBtn.textContent = "Masuk...";
+
+    try {
+      const roomRef = doc(db, 'ludo_rooms', code);
+      const snap = await getDoc(roomRef);
+
+      if (!snap.exists()) {
+        showError("Room tidak ditemukan. Periksa kembali kode room.");
+        return;
+      }
+
+      const data = snap.data();
+      const existingPlayer = data.players.find(p => p.id === myPlayerId);
+
+      if (!existingPlayer) {
+        if (data.status !== 'waiting') {
+          showError("Permainan di room ini sudah dimulai.");
+          return;
+        }
+        if (data.players.length >= data.maxPlayers) {
+          showError("Room sudah penuh.");
+          return;
+        }
+
+        const usedColors = data.players.map(p => p.color);
+        const availableColor = COLORS.find(c => !usedColors.includes(c));
+
+        const updatedPlayers = [
+          ...data.players,
+          { id: myPlayerId, name, color: availableColor }
         ];
 
-        // Indeks awal pada MAIN_TRACK untuk tiap warna
-        const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
-
-        // 8 Petak Aman (4 titik start warna + 4 bintang) pada MAIN_TRACK
-        const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
-
-        // Jalur akhir masuk ke segitiga finis (langkah 51 s/d 55, langkah 56 = FINIS)
-        const HOME_LANES = {
-            red:    [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]],
-            green:  [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7]],
-            yellow: [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]],
-            blue:   [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7]]
-        };
-
-        /**
-         * Menghitung koordinat [row, col] dan indeks global lintasan dari langkah relatif pion.
-         * step: -1 (di markas), 0..50 (lintasan utama), 51..55 (jalur aman warna), 56 (finis)
-         */
-        function getTokenLocation(color, step) {
-            if (step === -1) return { type: 'yard' };
-            if (step >= 56) return { type: 'finished' };
-            if (step >= 51) {
-                const laneIdx = step - 51;
-                const [r, c] = HOME_LANES[color][laneIdx];
-                return { type: 'board', r, c, trackIdx: null };
-            }
-            const trackIdx = (START_OFFSET[color] + step) % 52;
-            const [r, c] = MAIN_TRACK[trackIdx];
-            return { type: 'board', r, c, trackIdx };
-        }
-
-        // ----------------------------------------------------------------------
-        // C. MEMBANGUN PAPAN LUDO 15x15 DI DOM
-        // ----------------------------------------------------------------------
-        const boardEl = document.getElementById('ludo-board');
-        const cellMap = {}; // "r-c" -> DOM element
-        const yardSpotMap = {}; // "color-tokenIdx" -> DOM element
-
-        function buildBoardDOM() {
-            boardEl.innerHTML = '';
-
-            // Helper menandai koordinat yang ditempati Yard 6x6 & Center 3x3
-            const isYardOrCenter = (r, c) => {
-                if (r < 6 && c < 6) return 'red-yard';
-                if (r < 6 && c > 8) return 'green-yard';
-                if (r > 8 && c > 8) return 'yellow-yard';
-                if (r > 8 && c < 6) return 'blue-yard';
-                if (r >= 6 && r <= 8 && c >= 6 && c <= 8) return 'center';
-                return null;
-            };
-
-            const createYard = (color) => {
-                const yard = document.createElement('div');
-                yard.className = `yard ${color}`;
-                const inner = document.createElement('div');
-                inner.className = 'yard-inner';
-                for (let i = 0; i < 4; i++) {
-                    const spot = document.createElement('div');
-                    spot.className = 'yard-spot';
-                    yardSpotMap[`${color}-${i}`] = spot;
-                    inner.appendChild(spot);
-                }
-                yard.appendChild(inner);
-                return yard;
-            };
-
-            for (let r = 0; r < 15; r++) {
-                for (let c = 0; c < 15; c++) {
-                    const special = isYardOrCenter(r, c);
-                    if (special) {
-                        // Sisipkan blok besar hanya pada sel pojok kiri atas blok tersebut
-                        if (r === 0 && c === 0) boardEl.appendChild(createYard('red'));
-                        else if (r === 0 && c === 9) boardEl.appendChild(createYard('green'));
-                        else if (r === 9 && c === 9) boardEl.appendChild(createYard('yellow'));
-                        else if (r === 9 && c === 0) boardEl.appendChild(createYard('blue'));
-                        else if (r === 6 && c === 6) {
-                            const center = document.createElement('div');
-                            center.className = 'center-home';
-                            boardEl.appendChild(center);
-                        }
-                        continue;
-                    }
-
-                    const cell = document.createElement('div');
-                    cell.className = 'cell';
-                    cell.dataset.r = r;
-                    cell.dataset.c = c;
-
-                    // Warnai jalur masuk finis & petak start masing-masing warna
-                    if ((r === 7 && c >= 1 && c <= 5) || (r === 6 && c === 1)) cell.classList.add('bg-red');
-                    if ((c === 7 && r >= 1 && r <= 5) || (r === 1 && c === 8)) cell.classList.add('bg-green');
-                    if ((r === 7 && c >= 9 && c <= 13) || (r === 8 && c === 13)) cell.classList.add('bg-yellow');
-                    if ((c === 7 && r >= 9 && r <= 13) || (r === 13 && c === 6)) cell.classList.add('bg-blue');
-
-                    // Tandai 8 petak aman dengan ikon bintang
-                    const trackIdx = MAIN_TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
-                    if (trackIdx !== -1 && SAFE_INDICES.has(trackIdx)) {
-                        cell.classList.add('safe-star');
-                    }
-
-                    cellMap[`${r}-${c}`] = cell;
-                    boardEl.appendChild(cell);
-                }
-            }
-        }
-        buildBoardDOM();
-
-        // ----------------------------------------------------------------------
-        // D. MANAJEMEN ROOM (BUAT & GABUNG VIA FIRESTORE)
-        // ----------------------------------------------------------------------
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 6; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return code;
-        }
-
-        function getPlayerNameInput() {
-            const val = document.getElementById('player-name').value.trim();
-            return val || `Pemain_${Math.floor(100 + Math.random() * 900)}`;
-        }
-
-        // Buat Room Baru
-        document.getElementById('btn-create-room').addEventListener('click', async () => {
-            if (!currentUser) return;
-            const btn = document.getElementById('btn-create-room');
-            btn.disabled = true;
-
-            try {
-                const code = generateRoomCode();
-                const maxPlayers = parseInt(document.getElementById('max-players').value, 10);
-                const playerName = getPlayerNameInput();
-
-                const initialRoom = {
-                    code,
-                    hostId: currentUser.uid,
-                    maxPlayers,
-                    status: 'waiting', // 'waiting' | 'playing' | 'finished'
-                    turnColor: 'red',
-                    turnPhase: 'roll', // 'roll' | 'move'
-                    diceValue: 1,
-                    rollNonce: 0,
-                    consecutiveSixes: 0,
-                    winnerColor: null,
-                    lastActionText: 'Room dibuat. Menunggu pemain...',
-                    players: {
-                        red: { uid: currentUser.uid, name: playerName, active: true },
-                        green: null,
-                        yellow: null,
-                        blue: null
-                    },
-                    tokens: {
-                        red: [-1, -1, -1, -1],
-                        green: [-1, -1, -1, -1],
-                        yellow: [-1, -1, -1, -1],
-                        blue: [-1, -1, -1, -1]
-                    },
-                    updatedAt: Date.now()
-                };
-
-                await setDoc(getRoomDocRef(code), initialRoom);
-                subscribeToRoom(code);
-                showToast(`Room ${code} berhasil dibuat!`, 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Gagal membuat room. Coba lagi.', 'error');
-            } finally {
-                btn.disabled = false;
-            }
+        await updateDoc(roomRef, {
+          players: updatedPlayers,
+          lastMessage: `${name} bergabung ke room.`,
+          updatedAt: Date.now()
         });
+      }
 
-        // Gabung Room
-        document.getElementById('btn-join-room').addEventListener('click', async () => {
-            if (!currentUser) return;
-            const code = document.getElementById('room-code-input').value.trim().toUpperCase();
-            if (code.length < 4) {
-                showToast('Masukkan kode room yang valid.', 'error');
-                return;
-            }
+      subscribeToRoom(code);
+    } catch (err) {
+      console.error(err);
+      showError("Gagal bergabung ke room. Cek koneksi internet & Firestore Rules.");
+    } finally {
+      joinRoomBtn.disabled = false;
+      joinRoomBtn.textContent = "Gabung";
+    }
+  });
 
-            const btn = document.getElementById('btn-join-room');
-            btn.disabled = true;
+  function subscribeToRoom(code) {
+    if (unsubscribeRoom) unsubscribeRoom();
+    currentRoomCode = code;
+    localStorage.setItem('ludo_room_code', code);
 
-            try {
-                const snap = await getDoc(getRoomDocRef(code));
-                if (!snap.exists()) {
-                    showToast('Room tidak ditemukan. Periksa kembali kodenya.', 'error');
-                    btn.disabled = false;
-                    return;
-                }
+    const roomRef = doc(db, 'ludo_rooms', code);
+    unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+      if (!snap.exists()) {
+        leaveRoomLocally();
+        showError("Room telah ditutup.");
+        return;
+      }
 
-                const data = snap.data();
-                // Cek apakah user sudah ada di room
-                const existingColor = COLORS.find(c => data.players[c]?.uid === currentUser.uid);
-                if (existingColor) {
-                    subscribeToRoom(code);
-                    return;
-                }
+      roomData = snap.data();
+      connStatus.textContent = `Online • ${code}`;
+      connStatus.className = "status-badge online";
 
-                if (data.status !== 'waiting') {
-                    showToast('Permainan di room ini sudah dimulai.', 'error');
-                    btn.disabled = false;
-                    return;
-                }
+      if (roomData.status === 'waiting') {
+        renderWaitingRoom();
+      } else {
+        renderGameBoard();
+      }
+    }, (err) => {
+      console.error("Snapshot error:", err);
+      connStatus.textContent = "Koneksi Terputus";
+      connStatus.className = "status-badge error";
+    });
+  }
 
-                // Tentukan urutan slot warna berdasarkan kapasitas room (2 pemain berseberangan: Merah & Kuning)
-                const allowedColors = data.maxPlayers === 2 ? ['red', 'yellow'] : ['red', 'green', 'yellow', 'blue'];
-                const freeColor = allowedColors.find(c => !data.players[c]);
+  function leaveRoomLocally() {
+    if (unsubscribeRoom) unsubscribeRoom();
+    unsubscribeRoom = null;
+    currentRoomCode = null;
+    roomData = null;
+    localStorage.removeItem('ludo_room_code');
+    connStatus.textContent = db ? "Firebase Siap" : "Config Belum Diisi";
+    switchView('lobby');
+  }
 
-                if (!freeColor) {
-                    showToast('Room sudah penuh!', 'error');
-                    btn.disabled = false;
-                    return;
-                }
+  leaveRoomBtn.addEventListener('click', leaveRoomLocally);
+  exitGameBtn.addEventListener('click', leaveRoomLocally);
 
-                const playerName = getPlayerNameInput();
-                await updateDoc(getRoomDocRef(code), {
-                    [`players.${freeColor}`]: { uid: currentUser.uid, name: playerName, active: true },
-                    updatedAt: Date.now()
-                });
+  copyCodeBtn.addEventListener('click', () => {
+    if (!currentRoomCode) return;
+    navigator.clipboard?.writeText(currentRoomCode);
+    copyCodeBtn.textContent = "✅ Tersalin!";
+    setTimeout(() => { copyCodeBtn.textContent = "📋 Salin Kode Room"; }, 2000);
+  });
 
-                subscribeToRoom(code);
-                showToast(`Berhasil bergabung sebagai ${COLOR_LABELS[freeColor]}!`, 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Terjadi kesalahan saat bergabung.', 'error');
-            } finally {
-                btn.disabled = false;
-            }
+  // =========================================================================
+  // RENDER WAITING ROOM
+  // =========================================================================
+  function renderWaitingRoom() {
+    switchView('waiting');
+    displayRoomCode.textContent = roomData.code;
+
+    playerListContainer.innerHTML = '';
+    for (let i = 0; i < roomData.maxPlayers; i++) {
+      const p = roomData.players[i];
+      const slot = document.createElement('div');
+      slot.className = 'player-slot';
+
+      if (p) {
+        const isMe = p.id === myPlayerId ? ' (Kamu)' : '';
+        const isHost = p.id === roomData.hostId ? ' 👑' : '';
+        slot.innerHTML = `
+          <div>
+            <span class="color-dot" style="background: var(--${p.color})"></span>
+            ${p.name}${isMe}${isHost}
+          </div>
+          <span style="color: var(--${p.color}-dark); font-size: 12px;">${COLOR_LABELS[p.color]}</span>
+        `;
+      } else {
+        slot.innerHTML = `
+          <div style="color: var(--text-muted); font-weight: 500;">Menunggu pemain ${i + 1}...</div>
+          <span style="font-size: 11px; color: var(--text-muted);">Kosong</span>
+        `;
+      }
+      playerListContainer.appendChild(slot);
+    }
+
+    if (roomData.hostId === myPlayerId) {
+      startGameBtn.style.display = 'inline-flex';
+      startGameBtn.disabled = roomData.players.length < 2;
+      startGameBtn.textContent = roomData.players.length < 2
+        ? "Menunggu minimal 2 pemain..."
+        : `▶ Mulai Permainan (${roomData.players.length} Pemain)`;
+    } else {
+      startGameBtn.style.display = 'none';
+    }
+  }
+
+  startGameBtn.addEventListener('click', async () => {
+    if (!roomData || roomData.hostId !== myPlayerId) return;
+    const roomRef = doc(db, 'ludo_rooms', roomData.code);
+    await updateDoc(roomRef, {
+      status: 'playing',
+      turnIndex: 0,
+      turnPhase: 'roll',
+      diceValue: null,
+      lastMessage: `Permainan dimulai! Giliran ${roomData.players[0].name}.`,
+      updatedAt: Date.now()
+    });
+  });
+
+  // =========================================================================
+  // RENDER GAME BOARD & INTERAKSI REAL-TIME
+  // =========================================================================
+  function renderGameBoard() {
+    switchView('game');
+
+    const me = roomData.players.find(p => p.id === myPlayerId);
+    const activePlayer = roomData.players[roomData.turnIndex];
+    const isMyTurn = me && activePlayer && me.id === activePlayer.id && roomData.status === 'playing';
+
+    myRoleText.innerHTML = me
+      ? `Warna Kamu: <span style="color: var(--${me.color}-dark); font-weight: 900;">${COLOR_LABELS[me.color]}</span>`
+      : 'Mode Penonton';
+
+    if (roomData.status === 'finished' && roomData.winner) {
+      turnBanner.style.background = `var(--${roomData.winner.color}-light)`;
+      turnBanner.style.color = `var(--${roomData.winner.color}-dark)`;
+      turnBanner.textContent = `🏆 PEMENANG: ${roomData.winner.name.toUpperCase()}!`;
+    } else if (activePlayer) {
+      turnBanner.style.background = `var(--${activePlayer.color}-light)`;
+      turnBanner.style.color = `var(--${activePlayer.color}-dark)`;
+      turnBanner.textContent = isMyTurn
+        ? `🔥 GILIRAN KAMU (${COLOR_LABELS[activePlayer.color]})`
+        : `⏳ Giliran ${activePlayer.name} (${COLOR_LABELS[activePlayer.color]})`;
+    }
+
+    gameInfoText.textContent = roomData.lastMessage || '';
+
+    // Tampilan Dadu
+    const diceIcons = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    if (!isRollingLocal) {
+      diceBtn.classList.remove('rolling');
+      diceBtn.textContent = roomData.diceValue ? diceIcons[roomData.diceValue] : '🎲';
+    }
+
+    if (isMyTurn && roomData.turnPhase === 'roll') {
+      diceBtn.classList.remove('disabled');
+    } else {
+      diceBtn.classList.add('disabled');
+    }
+
+    // Bersihkan semua pion di papan
+    Object.values(cellElements).forEach(container => {
+      container.innerHTML = '';
+    });
+
+    // Kelompokkan pion berdasarkan koordinat sel agar rapi jika bertumpuk
+    const cellOccupancy = {};
+
+    roomData.players.forEach(player => {
+      const color = player.color;
+      const steps = roomData.tokens[color] || [-1, -1, -1, -1];
+
+      steps.forEach((step, tokenIdx) => {
+        if (step === 56) return; // Sudah masuk segitiga tengah
+        const [r, c] = getCoordForToken(color, tokenIdx, step);
+        const key = `${r},${c}`;
+        if (!cellOccupancy[key]) cellOccupancy[key] = [];
+        cellOccupancy[key].push({ color, tokenIdx, step });
+      });
+    });
+
+    // Gambar ulang semua pion
+    Object.entries(cellOccupancy).forEach(([key, list]) => {
+      const container = cellElements[key];
+      if (!container) return;
+
+      list.forEach(item => {
+        const tokenEl = document.createElement('div');
+        tokenEl.className = `token ${item.color}` + (list.length > 1 ? ' multi' : '');
+
+        const canClick = isMyTurn
+          && roomData.turnPhase === 'move'
+          && item.color === me.color
+          && canTokenMove(item.step, roomData.diceValue);
+
+        if (canClick) {
+          tokenEl.classList.add('movable');
+          tokenEl.addEventListener('click', () => handleMoveToken(item.tokenIdx));
+        }
+
+        container.appendChild(tokenEl);
+      });
+    });
+  }
+
+  // =========================================================================
+  // AKSI LEMPAR DADU
+  // =========================================================================
+  diceBtn.addEventListener('click', async () => {
+    if (!roomData || roomData.status !== 'playing') return;
+    const me = roomData.players.find(p => p.id === myPlayerId);
+    const activePlayer = roomData.players[roomData.turnIndex];
+
+    if (!me || !activePlayer || me.id !== activePlayer.id) return;
+    if (roomData.turnPhase !== 'roll' || isRollingLocal) return;
+
+    isRollingLocal = true;
+    diceBtn.classList.add('rolling');
+
+    const rolled = Math.floor(Math.random() * 6) + 1;
+
+    setTimeout(async () => {
+      isRollingLocal = false;
+      const newSixes = rolled === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
+      const roomRef = doc(db, 'ludo_rooms', roomData.code);
+
+      // Jika dapat angka 6 tiga kali berturut-turut, hangus & ganti giliran
+      if (newSixes >= 3) {
+        const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
+        await updateDoc(roomRef, {
+          diceValue: rolled,
+          consecutiveSixes: 0,
+          turnIndex: nextTurn,
+          turnPhase: 'roll',
+          lastMessage: `${me.name} dapat 6 tiga kali! Giliran hangus.`,
+          updatedAt: Date.now()
         });
+        return;
+      }
 
-        // Listener Real-Time Firestore
-        let lastKnownRollNonce = 0;
+      const myTokens = roomData.tokens[me.color];
+      const movableIndices = myTokens
+        .map((step, idx) => canTokenMove(step, rolled) ? idx : -1)
+        .filter(idx => idx !== -1);
 
-        function subscribeToRoom(code) {
-            if (unsubscribeRoom) unsubscribeRoom();
-            currentRoomCode = code;
-
-            unsubscribeRoom = onSnapshot(getRoomDocRef(code), (docSnap) => {
-                if (!docSnap.exists()) {
-                    showToast('Room telah ditutup.', 'info');
-                    leaveToLobby();
-                    return;
-                }
-
-                const prevData = roomData;
-                roomData = docSnap.data();
-
-                // Jalankan animasi dadu jika ada lemparan baru dari pemain manapun
-                if (roomData.rollNonce !== lastKnownRollNonce) {
-                    lastKnownRollNonce = roomData.rollNonce;
-                    animateDiceRoll(roomData.diceValue);
-                }
-
-                renderUI();
-            }, (error) => {
-                console.error("Snapshot error:", error);
-                showToast('Koneksi real-time terputus.', 'error');
-            });
-        }
-
-        function leaveToLobby() {
-            if (unsubscribeRoom) {
-                unsubscribeRoom();
-                unsubscribeRoom = null;
-            }
-            currentRoomCode = null;
-            roomData = null;
-            lastKnownRollNonce = 0;
-            document.getElementById('lobby-view').classList.remove('hidden');
-            document.getElementById('waiting-view').classList.add('hidden');
-            document.getElementById('game-view').classList.add('hidden');
-            document.getElementById('winner-modal').classList.add('hidden');
-        }
-
-        // ----------------------------------------------------------------------
-        // E. ATURAN PERMAINAN LUDO & LOGIKA GILIRAN
-        // ----------------------------------------------------------------------
-        function getMyColor() {
-            if (!roomData || !currentUser) return null;
-            return COLORS.find(c => roomData.players[c]?.uid === currentUser.uid) || null;
-        }
-
-        function getNextActiveColor(currentColor) {
-            const idx = COLORS.indexOf(currentColor);
-            for (let i = 1; i <= 4; i++) {
-                const candidate = COLORS[(idx + i) % 4];
-                if (roomData.players[candidate]) return candidate;
-            }
-            return currentColor;
-        }
-
-        // Mengecek pion mana saja milik pemain yang sah digerakkan sesuai angka dadu
-        function getLegalMoves(color, diceVal) {
-            const steps = roomData.tokens[color];
-            const legalIndices = [];
-            steps.forEach((step, idx) => {
-                if (step === -1) {
-                    // Angka 6 wajib untuk keluar dari markas
-                    if (diceVal === 6) legalIndices.push(idx);
-                } else if (step >= 0 && step < 56) {
-                    // Tidak boleh melebihi garis finis (step 56)
-                    if (step + diceVal <= 56) legalIndices.push(idx);
-                }
-            });
-            return legalIndices;
-        }
-
-        // Aksi Lempar Dadu
-        async function handleRollDice() {
-            if (!roomData || isRollingLocal || isMovingLocal) return;
-            const myColor = getMyColor();
-            if (roomData.status !== 'playing' || roomData.turnColor !== myColor || roomData.turnPhase !== 'roll') return;
-
-            isRollingLocal = true;
-            document.getElementById('btn-roll-dice').disabled = true;
-
-            try {
-                const diceVal = Math.floor(Math.random() * 6) + 1;
-                const newSixCount = diceVal === 6 ? (roomData.consecutiveSixes || 0) + 1 : 0;
-                const newNonce = (roomData.rollNonce || 0) + 1;
-
-                // Aturan 3 kali angka 6 berturut-turut: hangus & ganti giliran
-                if (newSixCount >= 3) {
-                    const nextColor = getNextActiveColor(myColor);
-                    await updateDoc(getRoomDocRef(currentRoomCode), {
-                        diceValue: diceVal,
-                        rollNonce: newNonce,
-                        consecutiveSixes: 0,
-                        turnColor: nextColor,
-                        turnPhase: 'roll',
-                        lastActionText: `${COLOR_LABELS[myColor]} mendapat 6 tiga kali! Giliran hangus.`,
-                        updatedAt: Date.now()
-                    });
-                    isRollingLocal = false;
-                    return;
-                }
-
-                const legalMoves = getLegalMoves(myColor, diceVal);
-
-                if (legalMoves.length === 0) {
-                    // Tidak ada pion yang bisa jalan -> tampilkan dadu sejenak lalu ganti giliran
-                    await updateDoc(getRoomDocRef(currentRoomCode), {
-                        diceValue: diceVal,
-                        rollNonce: newNonce,
-                        consecutiveSixes: newSixCount,
-                        turnPhase: 'no_moves',
-                        lastActionText: `${COLOR_LABELS[myColor]} melempar ${diceVal} (tidak ada langkah).`,
-                        updatedAt: Date.now()
-                    });
-
-                    setTimeout(async () => {
-                        if (!currentRoomCode) return;
-                        const nextColor = getNextActiveColor(myColor);
-                        await updateDoc(getRoomDocRef(currentRoomCode), {
-                            turnColor: nextColor,
-                            turnPhase: 'roll',
-                            consecutiveSixes: 0,
-                            updatedAt: Date.now()
-                        });
-                        isRollingLocal = false;
-                    }, 1200);
-                } else {
-                    // Ada pion yang bisa jalan -> masuk fase memilih pion
-                    await updateDoc(getRoomDocRef(currentRoomCode), {
-                        diceValue: diceVal,
-                        rollNonce: newNonce,
-                        consecutiveSixes: newSixCount,
-                        turnPhase: 'move',
-                        lastActionText: `${COLOR_LABELS[myColor]} mendapat angka ${diceVal}. Pilih pion!`,
-                        updatedAt: Date.now()
-                    });
-                    isRollingLocal = false;
-
-                    // Otomatis jalankan jika hanya ada 1 opsi pion yang bisa bergerak (mempercepat tempo permainan)
-                    if (legalMoves.length === 1) {
-                        setTimeout(() => {
-                            if (roomData && roomData.turnColor === myColor && roomData.turnPhase === 'move') {
-                                handleMoveToken(legalMoves[0]);
-                            }
-                        }, 650);
-                    }
-                }
-            } catch (err) {
-                console.error(err);
-                isRollingLocal = false;
-                showToast('Gagal mengirim lemparan dadu.', 'error');
-            }
-        }
-
-        // Aksi Menggerakkan Pion
-        async function handleMoveToken(tokenIdx) {
-            if (!roomData || isMovingLocal) return;
-            const myColor = getMyColor();
-            if (roomData.status !== 'playing' || roomData.turnColor !== myColor || roomData.turnPhase !== 'move') return;
-
-            const legalMoves = getLegalMoves(myColor, roomData.diceValue);
-            if (!legalMoves.includes(tokenIdx)) return;
-
-            isMovingLocal = true;
-            try {
-                const updatedTokens = JSON.parse(JSON.stringify(roomData.tokens));
-                const currentStep = updatedTokens[myColor][tokenIdx];
-                const diceVal = roomData.diceValue;
-
-                let newStep = currentStep === -1 ? 0 : currentStep + diceVal;
-                updatedTokens[myColor][tokenIdx] = newStep;
-
-                let bonusTurn = (diceVal === 6);
-                let actionMsg = `${COLOR_LABELS[myColor]} melangkah ${diceVal} petak.`;
-
-                // Cek apakah pion masuk ke garis finis (step 56)
-                if (newStep === 56) {
-                    bonusTurn = true;
-                    actionMsg = `${COLOR_LABELS[myColor]} memasukkan 1 pion ke Finis! Bonus lempar!`;
-                    SFX.home();
-                } else {
-                    SFX.step();
-                }
-
-                // Cek tabrakan / memakan pion lawan pada lintasan utama (step 0..50)
-                const newLoc = getTokenLocation(myColor, newStep);
-                if (newLoc.type === 'board' && newLoc.trackIdx !== null && !SAFE_INDICES.has(newLoc.trackIdx)) {
-                    let capturedSomeone = false;
-                    COLORS.forEach(otherColor => {
-                        if (otherColor === myColor || !roomData.players[otherColor]) return;
-                        updatedTokens[otherColor].forEach((otherStep, otherIdx) => {
-                            if (otherStep >= 0 && otherStep <= 50) {
-                                const otherLoc = getTokenLocation(otherColor, otherStep);
-                                if (otherLoc.trackIdx === newLoc.trackIdx) {
-                                    // Pion lawan tertangkap! Kembalikan ke markas (-1)
-                                    updatedTokens[otherColor][otherIdx] = -1;
-                                    capturedSomeone = true;
-                                    bonusTurn = true;
-                                    actionMsg = `💥 ${COLOR_LABELS[myColor]} memakan pion ${COLOR_LABELS[otherColor]}! Bonus lempar!`;
-                                }
-                            }
-                        });
-                    });
-                    if (capturedSomeone) SFX.capture();
-                }
-
-                // Cek kondisi menang (semua 4 pion mencapai step 56)
-                const hasWon = updatedTokens[myColor].every(s => s === 56);
-                if (hasWon) {
-                    await updateDoc(getRoomDocRef(currentRoomCode), {
-                        tokens: updatedTokens,
-                        status: 'finished',
-                        winnerColor: myColor,
-                        lastActionText: `🏆 ${roomData.players[myColor].name} (${COLOR_LABELS[myColor]}) MENANG!`,
-                        updatedAt: Date.now()
-                    });
-                    isMovingLocal = false;
-                    return;
-                }
-
-                const nextColor = bonusTurn ? myColor : getNextActiveColor(myColor);
-                await updateDoc(getRoomDocRef(currentRoomCode), {
-                    tokens: updatedTokens,
-                    turnColor: nextColor,
-                    turnPhase: 'roll',
-                    consecutiveSixes: bonusTurn ? roomData.consecutiveSixes : 0,
-                    lastActionText: actionMsg,
-                    updatedAt: Date.now()
-                });
-            } catch (err) {
-                console.error(err);
-                showToast('Gagal memindahkan pion.', 'error');
-            } finally {
-                isMovingLocal = false;
-            }
-        }
-
-        // ----------------------------------------------------------------------
-        // F. RENDER UI & SINKRONISASI PAPAN REAL-TIME
-        // ----------------------------------------------------------------------
-        function animateDiceRoll(targetVal) {
-            const cube = document.getElementById('dice-cube');
-            SFX.roll();
-            cube.classList.add('rolling');
-            setTimeout(() => {
-                cube.classList.remove('rolling');
-                cube.className = `dice-cube show-${targetVal}`;
-            }, 450);
-        }
-
-        function renderUI() {
-            if (!roomData) return;
-
-            // 1. Navigasi antar tampilan (Waiting vs Playing/Finished)
-            document.getElementById('lobby-view').classList.add('hidden');
-            if (roomData.status === 'waiting') {
-                document.getElementById('waiting-view').classList.remove('hidden');
-                document.getElementById('game-view').classList.add('hidden');
-                renderWaitingRoom();
-                return;
-            }
-
-            document.getElementById('waiting-view').classList.add('hidden');
-            document.getElementById('game-view').classList.remove('hidden');
-
-            // 2. Render Topbar & Turn Indicator
-            document.getElementById('game-room-code').textContent = roomData.code;
-            const turnColor = roomData.turnColor;
-            const turnPlayer = roomData.players[turnColor];
-            const myColor = getMyColor();
-            const isMyTurn = (myColor === turnColor && roomData.status === 'playing');
-
-            const banner = document.getElementById('turn-indicator');
-            banner.style.backgroundColor = COLOR_HEX[turnColor] + '22';
-            banner.style.color = COLOR_HEX[turnColor];
-            banner.innerHTML = `
-                <span style="width:10px;height:10px;border-radius:50%;background:${COLOR_HEX[turnColor]};display:inline-block;"></span>
-                ${isMyTurn ? 'Giliran Anda!' : `Giliran ${turnPlayer ? turnPlayer.name : COLOR_LABELS[turnColor]}`}
-            `;
-
-            // 3. Render Kontrol Dadu
-            const rollBtn = document.getElementById('btn-roll-dice');
-            const diceHint = document.getElementById('dice-hint');
-            const canRoll = isMyTurn && roomData.turnPhase === 'roll';
-            rollBtn.disabled = !canRoll;
-
-            if (isMyTurn && roomData.turnPhase === 'roll') {
-                diceHint.textContent = 'Klik dadu atau tombol untuk melempar!';
-                diceHint.style.color = 'var(--blue-dark)';
-            } else if (isMyTurn && roomData.turnPhase === 'move') {
-                diceHint.textContent = `Angka ${roomData.diceValue}: Klik pion Anda yang berkedip!`;
-                diceHint.style.color = 'var(--green-dark)';
-            } else {
-                diceHint.textContent = roomData.lastActionText || 'Menunggu giliran...';
-                diceHint.style.color = 'var(--text-muted)';
-            }
-
-            // 4. Render Kartu Status Pemain
-            const playersListEl = document.getElementById('game-players-list');
-            playersListEl.innerHTML = '';
-            COLORS.forEach(c => {
-                const p = roomData.players[c];
-                const finishedCount = roomData.tokens[c].filter(s => s === 56).length;
-                const card = document.createElement('div');
-                card.className = `player-card ${c === turnColor ? 'active-turn' : ''} ${!p ? 'inactive-slot' : ''}`;
-                card.innerHTML = `
-                    <div class="p-left">
-                        <div class="p-avatar" style="background:${COLOR_HEX[c]}">${COLOR_LABELS[c][0]}</div>
-                        <div class="p-details">
-                            <div class="p-name">${p ? escapeHtml(p.name) : 'Kosong'} ${c === myColor ? '(Anda)' : ''}</div>
-                            <div class="p-score">Finis: ${finishedCount}/4 Pion</div>
-                        </div>
-                    </div>
-                    ${c === turnColor ? '<span style="font-size:16px;">🎲</span>' : ''}
-                `;
-                playersListEl.appendChild(card);
-            });
-
-            // 5. Render Pion di Atas Papan 15x15
-            renderTokensOnBoard(isMyTurn);
-
-            // 6. Cek Modal Kemenangan
-            if (roomData.status === 'finished' && roomData.winnerColor) {
-                const winPlayer = roomData.players[roomData.winnerColor];
-                document.getElementById('winner-text').textContent = 
-                    `${winPlayer ? winPlayer.name : COLOR_LABELS[roomData.winnerColor]} (${COLOR_LABELS[roomData.winnerColor]}) berhasil memasukkan semua pion ke garis finis!`;
-                document.getElementById('winner-modal').classList.remove('hidden');
-            }
-        }
-
-        function renderWaitingRoom() {
-            document.getElementById('display-room-code').textContent = roomData.code;
-            const slotsEl = document.getElementById('waiting-slots');
-            slotsEl.innerHTML = '';
-
-            const allowedColors = roomData.maxPlayers === 2 ? ['red', 'yellow'] : ['red', 'green', 'yellow', 'blue'];
-            let activeCount = 0;
-
-            allowedColors.forEach(c => {
-                const p = roomData.players[c];
-                if (p) activeCount++;
-                const slot = document.createElement('div');
-                slot.className = 'player-slot';
-                slot.innerHTML = `
-                    <div class="slot-info">
-                        <div class="color-badge" style="background:${COLOR_HEX[c]}">${COLOR_LABELS[c][0]}</div>
-                        <div class="slot-name">${p ? escapeHtml(p.name) : 'Menunggu pemain...'}</div>
-                    </div>
-                    <span class="slot-tag" style="${p ? 'background:#DCFCE7;color:#166534;' : ''}">
-                        ${p ? (p.uid === roomData.hostId ? 'HOST' : 'SIAP') : 'KOSONG'}
-                    </span>
-                `;
-                slotsEl.appendChild(slot);
-            });
-
-            const isHost = roomData.hostId === currentUser?.uid;
-            const startBtn = document.getElementById('btn-start-game');
-            startBtn.classList.toggle('hidden', !isHost);
-            startBtn.disabled = activeCount < 2;
-        }
-
-        function renderTokensOnBoard(isMyTurn) {
-            // Bersihkan semua pion sebelumnya dari yard & sel papan
-            Object.values(yardSpotMap).forEach(spot => spot.innerHTML = '');
-            Object.values(cellMap).forEach(cell => {
-                cell.innerHTML = '';
-                cell.classList.remove('multi-2', 'multi-3', 'multi-4');
-            });
-
-            const myColor = getMyColor();
-            const legalMoves = (isMyTurn && roomData.turnPhase === 'move') 
-                ? getLegalMoves(myColor, roomData.diceValue) 
-                : [];
-
-            COLORS.forEach(color => {
-                if (!roomData.players[color]) return; // Hanya render pion untuk pemain yang aktif di room
-
-                roomData.tokens[color].forEach((step, idx) => {
-                    const loc = getTokenLocation(color, step);
-                    if (loc.type === 'finished') return;
-
-                    const tokenEl = document.createElement('div');
-                    tokenEl.className = `token ${color}`;
-
-                    if (color === myColor && legalMoves.includes(idx)) {
-                        tokenEl.classList.add('movable');
-                        tokenEl.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            handleMoveToken(idx);
-                        });
-                    }
-
-                    if (loc.type === 'yard') {
-                        const spot = yardSpotMap[`${color}-${idx}`];
-                        if (spot) spot.appendChild(tokenEl);
-                    } else if (loc.type === 'board') {
-                        const cell = cellMap[`${loc.r}-${loc.c}`];
-                        if (cell) cell.appendChild(tokenEl);
-                    }
-                });
-            });
-
-            // Sesuaikan tata letak jika ada beberapa pion bertumpuk di sel yang sama
-            Object.values(cellMap).forEach(cell => {
-                const count = cell.children.length;
-                if (count === 2) cell.classList.add('multi-2');
-                else if (count === 3) cell.classList.add('multi-3');
-                else if (count >= 4) cell.classList.add('multi-4');
-            });
-        }
-
-        // ----------------------------------------------------------------------
-        // G. EVENT LISTENERS UI & HELPER
-        // ----------------------------------------------------------------------
-        document.getElementById('btn-start-game').addEventListener('click', async () => {
-            if (!roomData || roomData.hostId !== currentUser?.uid) return;
-            await updateDoc(getRoomDocRef(currentRoomCode), {
-                status: 'playing',
-                turnColor: 'red',
-                turnPhase: 'roll',
-                lastActionText: 'Permainan dimulai! Giliran Merah melempar dadu.',
-                updatedAt: Date.now()
-            });
+      // Jika tidak ada pion yang bisa jalan, otomatis oper giliran
+      if (movableIndices.length === 0) {
+        const nextTurn = (roomData.turnIndex + 1) % roomData.players.length;
+        await updateDoc(roomRef, {
+          diceValue: rolled,
+          consecutiveSixes: 0,
+          turnIndex: nextTurn,
+          turnPhase: 'roll',
+          lastMessage: `${me.name} lempar ${rolled} (tidak ada pion bisa jalan).`,
+          updatedAt: Date.now()
         });
+        return;
+      }
 
-        document.getElementById('btn-roll-dice').addEventListener('click', handleRollDice);
-        document.getElementById('dice-stage').addEventListener('click', handleRollDice);
+      // Jika hanya ada 1 pion yang bisa jalan (atau semua pion di markas keluar dengan 6), jalankan otomatis agar cepat
+      await updateDoc(roomRef, {
+        diceValue: rolled,
+        consecutiveSixes: newSixes,
+        turnPhase: 'move',
+        lastMessage: `${me.name} melempar angka ${rolled}. Pilih pion!`,
+        updatedAt: Date.now()
+      });
+    }, 450);
+  });
 
-        document.getElementById('btn-copy-code').addEventListener('click', () => copyText(currentRoomCode));
-        document.getElementById('game-room-badge').addEventListener('click', () => copyText(currentRoomCode));
+  // =========================================================================
+  // AKSI MENGGERAKKAN PION & CEK MAKAN LAWAN
+  // =========================================================================
+  async function handleMoveToken(tokenIdx) {
+    if (!roomData || roomData.turnPhase !== 'move') return;
+    const me = roomData.players.find(p => p.id === myPlayerId);
+    const activePlayer = roomData.players[roomData.turnIndex];
+    if (!me || !activePlayer || me.id !== activePlayer.id) return;
 
-        document.getElementById('btn-leave-waiting').addEventListener('click', leaveToLobby);
-        document.getElementById('btn-exit-game').addEventListener('click', leaveToLobby);
-        document.getElementById('btn-back-lobby').addEventListener('click', leaveToLobby);
+    const dice = roomData.diceValue;
+    const updatedTokens = JSON.parse(JSON.stringify(roomData.tokens));
+    const currentStep = updatedTokens[me.color][tokenIdx];
 
-        document.getElementById('btn-sound-toggle').addEventListener('click', (e) => {
-            soundEnabled = !soundEnabled;
-            e.target.textContent = soundEnabled ? '🔊' : '🔇';
+    if (!canTokenMove(currentStep, dice)) return;
+
+    const nextStep = currentStep === -1 ? 0 : currentStep + dice;
+    updatedTokens[me.color][tokenIdx] = nextStep;
+
+    let capturedOpponent = false;
+    let reachedGoal = nextStep === 56;
+
+    // Cek apakah memakan pion lawan di lintasan utama (bukan petak aman)
+    if (nextStep >= 0 && nextStep <= 50) {
+      const myGlobalIdx = getGlobalTrackIndex(me.color, nextStep);
+      const isSafe = SAFE_INDICES.includes(myGlobalIdx);
+
+      if (!isSafe) {
+        roomData.players.forEach(other => {
+          if (other.color === me.color) return;
+          updatedTokens[other.color] = updatedTokens[other.color].map(otherStep => {
+            if (otherStep >= 0 && otherStep <= 50) {
+              const otherGlobalIdx = getGlobalTrackIndex(other.color, otherStep);
+              if (otherGlobalIdx === myGlobalIdx) {
+                capturedOpponent = true;
+                return -1; // Kembalikan pion lawan ke markas
+              }
+            }
+            return otherStep;
+          });
         });
+      }
+    }
 
-        function copyText(text) {
-            if (!text) return;
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(`Kode room "${text}" berhasil disalin!`, 'success');
-        }
+    // Cek kondisi menang (semua 4 pion mencapai step 56)
+    const isWinner = updatedTokens[me.color].every(s => s === 56);
+    const roomRef = doc(db, 'ludo_rooms', roomData.code);
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(-10px)';
-                toast.style.transition = 'all 0.25s ease';
-                setTimeout(() => toast.remove(), 250);
-            }, 3000);
-        }
+    if (isWinner) {
+      await updateDoc(roomRef, {
+        tokens: updatedTokens,
+        status: 'finished',
+        winner: { id: me.id, name: me.name, color: me.color },
+        lastMessage: `🎉 ${me.name} memenangkan permainan!`,
+        updatedAt: Date.now()
+      });
+      return;
+    }
 
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-    </script>
+    // Bonus lempar dadu jika dapat angka 6, memakan lawan, atau masuk finis
+    const getsBonusRoll = (dice === 6) || capturedOpponent || reachedGoal;
+    const nextTurnIndex = getsBonusRoll
+      ? roomData.turnIndex
+      : (roomData.turnIndex + 1) % roomData.players.length;
+
+    let statusMsg = `${me.name} melangkah ${dice} petak.`;
+    if (capturedOpponent) statusMsg = `💥 ${me.name} memakan pion lawan! Bonus lempar dadu!`;
+    else if (reachedGoal) statusMsg = `⭐ Pion ${me.name} masuk finis! Bonus lempar dadu!`;
+    else if (dice === 6) statusMsg = `🎲 Angka 6! ${me.name} dapat bonus lempar dadu!`;
+
+    await updateDoc(roomRef, {
+      tokens: updatedTokens,
+      turnIndex: nextTurnIndex,
+      turnPhase: 'roll',
+      diceValue: null,
+      consecutiveSixes: getsBonusRoll ? roomData.consecutiveSixes : 0,
+      lastMessage: statusMsg,
+      updatedAt: Date.now()
+    });
+  }
+
+  // Pulihkan sesi room otomatis jika halaman di-refresh di HP
+  if (currentRoomCode && db) {
+    subscribeToRoom(currentRoomCode);
+  }
+</script>
+
 </body>
 </html>
